@@ -1,0 +1,2 @@
+lot_id,part_no,supplier,material_class,quantity,po_number
+LOT-0001,PART-123,Example Supplier,ndfeb_magnet,100,PO-1001

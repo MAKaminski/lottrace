@@ -1,0 +1,2 @@
+po_number,line,part_no,supplier,material_class,quantity,need_date,delivered_on
+PO-1001,1,PART-123,Example Supplier,ndfeb_magnet,100,2026-12-15,2027-01-20

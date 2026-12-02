@@ -1,0 +1,40 @@
+{
+  "lot_id": "LOT-2611-0142",
+  "ruleset": "2026-12-01.a",
+  "word": "HOLD",
+  "state": "needs_evidence",
+  "findings": [
+    {
+      "rule": "R1",
+      "result": "pass",
+      "detail": "no stated origin is a covered country"
+    },
+    {
+      "rule": "R2",
+      "result": "gap",
+      "detail": "no signed, dated document that names this lot or part states the origin"
+    },
+    {
+      "rule": "R3",
+      "result": "not_applicable",
+      "detail": "applies to magnets, tantalum and tungsten delivered on or after 2027-01-01"
+    }
+  ],
+  "review": true,
+  "evidence_grade": "C",
+  "ask_supplier_for": [
+    "a signed, dated certificate that names this lot number or part number and states the country of origin"
+  ],
+  "evidence": [
+    {
+      "filename": "letter-kestrel-dfars.pdf",
+      "origin_country": "JP",
+      "evidence_span": "Magnets are mainly produced at our Kawasaki plant in Japan, a qualifying country.",
+      "page": 1
+    }
+  ],
+  "notes": [
+    "letter-kestrel-dfars.pdf: hedge words cap confidence at 0.75"
+  ],
+  "disclaimer": "Organizes supplier evidence. Not a legal determination."
+}

@@ -1,0 +1,38 @@
+{
+  "lot_id": "LOT-2611-0143",
+  "ruleset": "2026-12-01.a",
+  "word": "HOLD",
+  "state": "needs_evidence",
+  "findings": [
+    {
+      "rule": "R1",
+      "result": "pass",
+      "detail": "no stated origin is a covered country"
+    },
+    {
+      "rule": "R2",
+      "result": "pass",
+      "detail": "coc-penang-0143.pdf names the lot or part, signed and dated"
+    },
+    {
+      "rule": "R3",
+      "result": "gap",
+      "detail": "mined, refined, separated, melted, produced countries not all stated"
+    }
+  ],
+  "review": false,
+  "evidence_grade": "B",
+  "ask_supplier_for": [
+    "a signed statement naming the countries where the material for this lot was mined, refined, separated, melted and produced"
+  ],
+  "evidence": [
+    {
+      "filename": "coc-penang-0143.pdf",
+      "origin_country": "MY",
+      "evidence_span": "Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility.",
+      "page": 1
+    }
+  ],
+  "notes": [],
+  "disclaimer": "Organizes supplier evidence. Not a legal determination."
+}

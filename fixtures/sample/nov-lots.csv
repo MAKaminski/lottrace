@@ -1,0 +1,9 @@
+lot_id,part_no,supplier,material_class,quantity,po_number
+LOT-2611-0142,MAG-N48SH-ARC-12,Kestrel Magnetics,ndfeb_magnet,3600,4471
+LOT-2611-0143,MAG-N42-RING-08,Penang Sinter Works,ndfeb_magnet,2400,4471
+LOT-2611-0151,MAG-N52-BLOCK-20,Harbor Trading Co.,ndfeb_magnet,10000,4466
+LOT-2611-0156,CU-WIRE-AWG22,Carroll Wire & Cable,copper_wire,820,4471
+LOT-2611-0158,HSG-6061-M28,Sonora Precision,aluminum,1200,4471
+LOT-2611-0160,BRG-608-ZZ,Rhein Lager GmbH,bearing,5000,4471
+LOT-2611-0163,ESC-40A-PCB,Hsinchu Circuits,pcb,500,4480
+LOT-2611-0170,MAG-SMCO-DISC-06,Allegheny Magnet,smco_magnet,900,4480

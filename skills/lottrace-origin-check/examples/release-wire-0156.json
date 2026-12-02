@@ -1,0 +1,23 @@
+{
+ "lot": {
+  "lot_id": "LOT-2611-0156",
+  "part_no": "CU-WIRE-AWG22",
+  "material_class": "other",
+  "delivered_on": "2027-01-15"
+ },
+ "readings": [
+  {
+   "filename": "mill-cert-carroll-0156.pdf",
+   "kind": "mill_cert",
+   "origin_country": "US",
+   "upstream_stated": false,
+   "scope": "lot_specific",
+   "hedge_words": [],
+   "signed": true,
+   "dated": "2026-11-12",
+   "confidence": 0.97,
+   "evidence_span": "This material was melted and drawn in Carrollton, Georgia, USA.",
+   "page": 1
+  }
+ ]
+}

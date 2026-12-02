@@ -1,0 +1,38 @@
+{
+  "lot_id": "LOT-2611-0151",
+  "ruleset": "2026-12-01.a",
+  "word": "REJECT",
+  "state": "blocked",
+  "findings": [
+    {
+      "rule": "R1",
+      "result": "block",
+      "detail": "stated origin CN is a covered country"
+    },
+    {
+      "rule": "R2",
+      "result": "pass",
+      "detail": "coc-harbor-0151.pdf names the lot or part, signed and dated"
+    },
+    {
+      "rule": "R3",
+      "result": "gap",
+      "detail": "mined, refined, separated, melted, produced countries not all stated"
+    }
+  ],
+  "review": false,
+  "evidence_grade": "B",
+  "ask_supplier_for": [],
+  "evidence": [
+    {
+      "filename": "coc-harbor-0151.pdf",
+      "origin_country": "CN",
+      "evidence_span": "Manufactured by our partner factory in Ningbo, Zhejiang, China.",
+      "page": 1
+    }
+  ],
+  "notes": [
+    "invoice-harbor-4466.pdf: origin on an invoice or packing list ignored"
+  ],
+  "disclaimer": "Organizes supplier evidence. Not a legal determination."
+}

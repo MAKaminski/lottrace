@@ -1,0 +1,34 @@
+{
+ "lot": {
+  "lot_id": "LOT-2611-0143",
+  "part_no": "MAG-N42-RING-08",
+  "material_class": "ndfeb_magnet",
+  "delivered_on": "2027-01-15"
+ },
+ "readings": [
+  {
+   "filename": "coc-penang-0143.pdf",
+   "kind": "coc",
+   "origin_country": "MY",
+   "step_certified": "sintered, magnetized",
+   "steps": [
+    {
+     "step": "produced",
+     "country": "MY",
+     "place": "Penang"
+    }
+   ],
+   "upstream_stated": false,
+   "scope": "lot_specific",
+   "clause_named": null,
+   "hedge_words": [],
+   "signed": true,
+   "dated": "2026-11-18",
+   "confidence": 0.94,
+   "evidence_span": "Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility.",
+   "page": 1,
+   "reason": null,
+   "document_text": "PENANG SINTER WORKS SDN. BHD. CERTIFICATE OF CONFORMANCE Part No.: MAG-N42-RING-08 Rev B Lot No.: 0143 Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility. Authorized by: Quality Manager Date: 18 November 2026"
+  }
+ ]
+}

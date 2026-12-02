@@ -1,0 +1,2 @@
+build_no,part_no,description,quantity,customer_order,delivered_on,lot_id
+B-0001,PART-900,Example assembly,50,SO-1001,2027-01-20,LOT-0001

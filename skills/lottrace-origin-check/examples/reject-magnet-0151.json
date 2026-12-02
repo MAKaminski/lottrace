@@ -1,0 +1,36 @@
+{
+ "lot": {
+  "lot_id": "LOT-2611-0151",
+  "part_no": "MAG-N52-BLOCK-20",
+  "material_class": "ndfeb_magnet",
+  "delivered_on": "2027-01-15"
+ },
+ "readings": [
+  {
+   "filename": "coc-harbor-0151.pdf",
+   "kind": "coc",
+   "origin_country": "CN",
+   "upstream_stated": false,
+   "scope": "lot_specific",
+   "hedge_words": [],
+   "signed": true,
+   "dated": "2026-10-29",
+   "confidence": 0.96,
+   "evidence_span": "Manufactured by our partner factory in Ningbo, Zhejiang, China.",
+   "page": 1
+  },
+  {
+   "filename": "invoice-harbor-4466.pdf",
+   "kind": "invoice",
+   "origin_country": "US",
+   "upstream_stated": false,
+   "scope": "lot_specific",
+   "hedge_words": [],
+   "signed": true,
+   "dated": "2026-10-30",
+   "confidence": 0.9,
+   "evidence_span": "Country of origin: USA",
+   "page": 1
+  }
+ ]
+}

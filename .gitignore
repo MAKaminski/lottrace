@@ -1,0 +1,10 @@
+node_modules
+.svelte-kit
+.vercel
+build
+.env
+.env.*
+!.env.example
+static/downloads
+test-results
+playwright-report

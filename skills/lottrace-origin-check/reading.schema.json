@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Origin reading",
+  "type": "object",
+  "required": [
+    "kind",
+    "origin_country",
+    "upstream_stated",
+    "scope",
+    "signed",
+    "dated",
+    "confidence",
+    "evidence_span"
+  ],
+  "properties": {
+    "filename": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "coc",
+        "mill_cert",
+        "letter",
+        "declaration",
+        "invoice",
+        "packing_list",
+        "other"
+      ]
+    },
+    "origin_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$"
+    },
+    "step_certified": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "country"
+        ],
+        "properties": {
+          "step": {
+            "enum": [
+              "mined",
+              "refined",
+              "separated",
+              "melted",
+              "produced",
+              "shipped_from"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "upstream_stated": {
+      "type": "boolean"
+    },
+    "scope": {
+      "enum": [
+        "lot_specific",
+        "blanket"
+      ]
+    },
+    "clause_named": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hedge_words": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signed": {
+      "type": "boolean"
+    },
+    "dated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence_span": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confirmed_by_person": {
+      "type": "boolean"
+    },
+    "document_text": {
+      "type": "string"
+    },
+    "scanned": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+lot_id,seq,step,site_id,country,stated,source_doc
+LOT-2611-0156,1,melted,S-CAR,US,true,mill-cert-carroll-0156.pdf
+LOT-2611-0156,2,produced,S-CAR,US,true,mill-cert-carroll-0156.pdf
+LOT-2611-0158,1,melted,,US,true,coc-sonora-0158.pdf
+LOT-2611-0158,2,produced,S-SON,MX,true,coc-sonora-0158.pdf
+LOT-2611-0160,1,produced,S-RHE,DE,true,coc-rhein-0160.pdf
+LOT-2611-0143,1,mined,,,false,
+LOT-2611-0143,2,produced,S-PEN,MY,true,coc-penang-0143.pdf
+LOT-2611-0142,1,mined,,,false,
+LOT-2611-0142,2,produced,S-KES,JP,true,letter-kestrel-dfars.pdf
+LOT-2611-0151,1,produced,S-HAR,CN,true,coc-harbor-0151.pdf
+LOT-2611-0163,1,produced,S-HSI,TW,true,coc-hsinchu-0163.pdf
+LOT-2611-0170,1,melted,S-ALL,US,true,letter-allegheny-smco.pdf

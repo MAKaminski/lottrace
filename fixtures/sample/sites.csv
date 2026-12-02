@@ -1,0 +1,10 @@
+site_id,supplier,name,city,country,lat,lon,is_own
+S-ACME,,Acme Motors receiving,Atlanta,US,33.75,-84.39,true
+S-KES,Kestrel Magnetics,Kawasaki plant,Kawasaki,JP,35.53,139.70,false
+S-PEN,Penang Sinter Works,Penang facility,Penang,MY,5.35,100.30,false
+S-HAR,Harbor Trading Co.,Partner factory,Ningbo,CN,29.87,121.54,false
+S-CAR,Carroll Wire & Cable,Carrollton mill,Carrollton,US,33.58,-85.08,false
+S-SON,Sonora Precision,Hermosillo plant,Hermosillo,MX,29.07,-110.96,false
+S-RHE,Rhein Lager GmbH,Schweinfurt plant,Schweinfurt,DE,50.05,10.23,false
+S-HSI,Hsinchu Circuits,Hsinchu fab,Hsinchu,TW,24.80,120.97,false
+S-ALL,Allegheny Magnet,Latrobe plant,Latrobe,US,40.32,-79.38,false

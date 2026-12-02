@@ -85,7 +85,8 @@ export async function extractDoc(ctx: Ctx, doc_ref: string) {
 	}), 'reading');
 	await w.repo.log(`read document: ${r.origin_country ?? 'no origin'} (${g.status}${scanned ? ', scanned' : ''})`, doc_ref, { actor_kind: 'agent', detail: g.notes.join('; ') || undefined });
 
-	let evaluated = null, drafted = null;
+	let evaluated: Awaited<ReturnType<typeof evaluateLot>> | null = null;
+	let drafted: Awaited<ReturnType<typeof draftRequest>> | null = null;
 	if (lot_id) {
 		const lot = w.lots.find((l) => l.lot_id === lot_id)!;
 		// Steps: places only from the quoted document.
@@ -198,13 +199,14 @@ export async function receiveAnswer(token: string, file: { name: string; bytes: 
 	await repo.log(`supplier uploaded answer (${CUI_TICK}: ticked)`, request.id, { actor_kind: 'supplier', detail: doc_ref });
 	// Run extract and evaluate inline, with the agent identity.
 	const agentCtx: Ctx = { ...ctx, kind: 'key', role: 'agent', actorLabel: 'supplier answer' };
-	let result = null;
+	let state: string | null = null;
 	try {
-		result = await extractDoc(agentCtx, doc_ref);
+		const r = await extractDoc(agentCtx, doc_ref);
+		state = 'state' in r ? (r.state ?? null) : null;
 	} catch (e) {
 		console.error('answer extract', e);
 	}
-	return { ok: true, doc_ref, state: result?.state ?? null };
+	return { ok: true, doc_ref, state };
 }
 
 export const ASKS = { R2: ASK_R2, R3: ASK_R3 };

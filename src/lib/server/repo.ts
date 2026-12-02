@@ -5,7 +5,8 @@ import { fail } from './http';
 
 type Res<T> = { data: T | null; error: { message: string; code?: string } | null; count?: number | null };
 
-export function must<T>(r: Res<T>, what: string): T {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function must<T = any>(r: Res<T>, what: string): T {
 	if (r.error) {
 		if (r.error.code === '42501') fail(403, `Not allowed: ${what}`);
 		fail(500, `${what}: ${r.error.message}`);
@@ -16,25 +17,27 @@ export function must<T>(r: Res<T>, what: string): T {
 export class Repo {
 	constructor(private ctx: Ctx) {}
 	get org() { return this.ctx.orgId; }
-	sel(table: string, cols = '*', opts?: { count?: 'exact'; head?: boolean }) {
+	// Rows are typed at the call site; the builder is untyped (no generated DB types).
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	sel(table: string, cols = '*', opts?: { count?: 'exact'; head?: boolean }): any {
 		return this.ctx.db.from(table).select(cols, opts).eq('org_id', this.ctx.orgId);
 	}
-	ins(table: string, rows: Record<string, unknown> | Record<string, unknown>[]) {
+	ins(table: string, rows: Record<string, unknown> | Record<string, unknown>[]): any {
 		const list = (Array.isArray(rows) ? rows : [rows]).map((r) => ({ ...r, org_id: this.ctx.orgId }));
 		return this.ctx.db.from(table).insert(list);
 	}
-	upsert(table: string, rows: Record<string, unknown>[], onConflict: string) {
+	upsert(table: string, rows: Record<string, unknown>[], onConflict: string): any {
 		return this.ctx.db.from(table).upsert(rows.map((r) => ({ ...r, org_id: this.ctx.orgId })), { onConflict });
 	}
-	upd(table: string, patch: Record<string, unknown>) {
+	upd(table: string, patch: Record<string, unknown>): any {
 		const { org_id: _ignored, ...p } = patch;
 		return this.ctx.db.from(table).update(p).eq('org_id', this.ctx.orgId);
 	}
-	del(table: string) {
+	del(table: string): any {
 		return this.ctx.db.from(table).delete().eq('org_id', this.ctx.orgId);
 	}
 	/** Rules are global (no org_id). */
-	rules() {
+	rules(): any {
 		return this.ctx.db.from('rule').select('*').order('rule_id');
 	}
 	/** Append-only activity row; one per state transition. */

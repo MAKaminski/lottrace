@@ -1,0 +1,56 @@
+/* Design tokens and the shared class vocabulary from the approved artboards (BUILD.md "Design"). */
+:root {
+	--font-head: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+	--font-text: 'IBM Plex Sans', system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	/* app (dark) */
+	--ground: #17141a; --panel: #211d25; --line: #3a3440; --ink: #ece8ef; --muted: #a69fad; --accent: #ef7fb6; --accent-2: #f6a5cc; --link: #f29cc6;
+	--ok: #6fcf9b; --warn: #e3b04b; --bad: #f08a80; --btn-line: #5a5262;
+	/* website (light) */
+	--w-ground: #f6f5f7; --w-ink: #1d1a20; --w-accent: #8f1d59; --w-card: #ffffff; --w-line: #dcd8e0; --w-muted: #655f6b;
+	/* map */
+	--map-land: #2f2a35; --map-sea: #1b181e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 1.45; }
+.site-root { min-height: 100vh; background: var(--w-ground); color: var(--w-ink); }
+a { color: var(--link); }
+a:hover { color: #fff; }
+.site-root a { color: var(--w-accent); }
+.site-root a:hover { color: #5f123b; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.h { font-family: var(--font-head); font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.m { font-family: var(--font-mono); font-size: 13.5px; }
+.c { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.th { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--btn-line); color: var(--ink); background: transparent; text-decoration: none; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; min-height: 44px; line-height: 22px; }
+.btn:hover { color: #fff; border-color: var(--muted); }
+.btn.p { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+.btn.p:hover { color: var(--ground); background: var(--accent-2); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.site-root .btn { border-color: var(--w-ink); color: var(--w-ink); }
+.site-root .btn.dark { background: var(--w-ink); color: #fff; }
+.g { color: var(--ok); } .a { color: var(--warn); } .r { color: var(--bad); } .mu { color: var(--muted); }
+.site-root .mu { color: var(--w-muted); }
+.st { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.q { border-left: 4px solid var(--accent); background: var(--ground); padding: 10px 14px; font-family: var(--font-mono); font-size: 13.5px; border-radius: 0 6px 6px 0; white-space: pre-wrap; }
+.site-root .q { border-left-color: var(--w-accent); background: #fff; }
+.ag, .ru, .hu { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; letter-spacing: 0.03em; }
+.ag { background: #40202f; color: #f6a5cc; } .ru { background: #1d2c44; color: #9cc0f5; } .hu { background: #ece8ef; color: #17141a; }
+.paper { background: #fbfaf7; color: #1d1a20; border-radius: 4px; padding: 28px 32px; font-family: Georgia, 'Times New Roman', serif; font-size: 13.5px; line-height: 1.5; }
+.hl { background: #f9c7e0; }
+.dashed { border-style: dashed; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.scroll-x { overflow-x: auto; }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--btn-line); border-radius: 8px; padding: 10px 12px; min-height: 44px; }
+label { font-size: 13.5px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skeleton { background: linear-gradient(90deg, var(--panel), #2b2630, var(--panel)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: 6px; min-height: 18px; }
+@keyframes sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+body:has(.site-root) { background: var(--w-ground); }

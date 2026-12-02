@@ -1,59 +1,63 @@
 {
-  "name": "lottrace",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "packageManager": "pnpm@11.22.0",
-  "bin": {
-    "lottrace": "./bin/lottrace.ts"
-  },
-  "scripts": {
-    "dev": "vite dev",
-    "build": "tsx scripts/zip-tools.ts && tsx scripts/check-investors.ts && vite build",
-    "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "test:unit": "vitest run",
-    "test:rls": "vitest run --config vitest.rls.config.ts",
-    "eval:extract": "tsx evals/extract.eval.ts",
-    "eval:draft": "tsx evals/draft.eval.ts",
-    "seed": "tsx scripts/seed.ts",
-    "pipeline": "tsx scripts/pipeline.ts",
-    "lottrace": "tsx bin/lottrace.ts",
-    "arch": "tsx scripts/arch.ts"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.15.0",
-    "@modelcontextprotocol/sdk": "^1.32.2",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.0",
-    "d3-geo": "^3.1.2",
-    "exceljs": "^4.4.0",
-    "pdf-lib": "^1.17.1",
-    "topojson-client": "^3.1.0",
-    "unpdf": "^2.2.3",
-    "world-atlas": "^2.0.2",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@sveltejs/adapter-vercel": "^7.0.5",
-    "@sveltejs/kit": "^3.4.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
-    "@types/d3-geo": "^3.1.1",
-    "@types/node": "^26.6.11",
-    "@types/pg": "^8.23.1",
-    "@types/topojson-client": "^3.1.5",
-    "jszip": "^3.10.2",
-    "pg": "^8.23.1",
-    "svelte": "^5.59.2",
-    "svelte-check": "^4.7.9",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2",
-    "yaml": "^2.9.1"
-  }
+	"name": "lottrace",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "pnpm@11.22.0",
+	"bin": {
+		"lottrace": "./bin/lottrace.ts"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "tsx scripts/zip-tools.ts && tsx scripts/check-investors.ts && vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test:unit": "vitest run",
+		"test:rls": "vitest run --config vitest.rls.config.ts",
+		"eval:extract": "tsx evals/extract.eval.ts",
+		"eval:draft": "tsx evals/draft.eval.ts",
+		"seed": "tsx scripts/seed.ts",
+		"pipeline": "tsx scripts/pipeline.ts",
+		"lottrace": "tsx bin/lottrace.ts",
+		"arch": "tsx scripts/arch.ts"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^1.15.0",
+		"@modelcontextprotocol/sdk": "^1.32.2",
+		"@supabase/ssr": "^0.12.7",
+		"@supabase/supabase-js": "^2.120.0",
+		"d3-geo": "^3.1.2",
+		"exceljs": "^4.4.0",
+		"pdf-lib": "^1.17.1",
+		"topojson-client": "^3.1.0",
+		"unpdf": "^2.2.3",
+		"world-atlas": "^2.0.2",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.65.1",
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@types/d3-geo": "^3.1.1",
+		"@types/node": "^26.6.11",
+		"@types/pg": "^8.23.1",
+		"@types/topojson-client": "^3.1.5",
+		"jszip": "^3.10.2",
+		"pg": "^8.23.1",
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.9",
+		"tsx": "^4.23.15",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2",
+		"yaml": "^2.9.1"
+	},
+	"imports": {
+		"#lib/*.svelte": "./src/lib/*.svelte",
+		"#lib/*": "./src/lib/*.ts"
+	}
 }

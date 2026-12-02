@@ -50,8 +50,8 @@ export async function viewLot(ctx: Ctx, lot_id: string) {
 	const docs = w.docs.filter((d) => d.lot_id === lot_id);
 	const readings = w.extractions.filter((e) => docs.some((d) => d.doc_ref === e.doc_ref)).map((e) => ({ ...e, filename: w.docBy.get(e.doc_ref)?.filename, kind: w.docBy.get(e.doc_ref)?.kind }));
 	const [steps, history] = await Promise.all([
-		w.repo.sel('lot_step').eq('lot_id', lot_id).order('seq').then((r) => must(r, 'steps') as Record<string, any>[]),
-		w.repo.sel('activity').or(`object_ref.eq.${lot_id},object_ref.in.(${[...docs.map((d) => d.doc_ref), ...w.requests.filter((r) => r.lot_id === lot_id).map((r) => r.id)].map((x) => `"${x}"`).join(',') || '""'})`).order('at', { ascending: false }).limit(50).then((r) => must(r, 'history') as Record<string, any>[])
+		w.repo.sel('lot_step').eq('lot_id', lot_id).order('seq').then((r: any) => must(r, 'steps') as Record<string, any>[]),
+		w.repo.sel('activity').or(`object_ref.eq.${lot_id},object_ref.in.(${[...docs.map((d) => d.doc_ref), ...w.requests.filter((r) => r.lot_id === lot_id).map((r) => r.id)].map((x) => `"${x}"`).join(',') || '""'})`).order('at', { ascending: false }).limit(50).then((r: any) => must(r, 'history') as Record<string, any>[])
 	]);
 	return {
 		lot: lotSummary(w, l), result, word: result.word, grade: result.evidence_grade, gradeLine: GRADE_LINE,
@@ -80,7 +80,7 @@ export async function evaluateLot(ctx: Ctx, lot_id: string, w?: Workspace) {
 export async function evaluateAll(ctx: Ctx) {
 	authorize(ctx, 'MW.lot.evaluate');
 	const w = await loadWorkspace(ctx);
-	const out = [];
+	const out: Awaited<ReturnType<typeof evaluateLot>>[] = [];
 	for (const l of w.lots) out.push(await evaluateLot(ctx, l.lot_id, w));
 	return { evaluated: out.length, results: out.map(({ lot_id, state, changed }) => ({ lot_id, state, changed })) };
 }
@@ -190,8 +190,8 @@ export async function orderTrace(ctx: Ctx, po: string) {
 	const lots = w.lots.filter((l) => l.po_number === po);
 	if (!lots.length) fail(404, `No lots on purchase order ${po}`);
 	const [steps, sites] = await Promise.all([
-		w.repo.sel('lot_step').in('lot_id', lots.map((l) => l.lot_id)).then((r) => must(r, 'steps') as any[]),
-		w.repo.sel('site').then((r) => must(r, 'sites') as any[])
+		w.repo.sel('lot_step').in('lot_id', lots.map((l) => l.lot_id)).then((r: any) => must(r, 'steps') as any[]),
+		w.repo.sel('site').then((r: any) => must(r, 'sites') as any[])
 	]);
 	const orders = [...new Set(w.lots.map((l) => l.po_number))].sort();
 	const trace = buildTrace(po, lots.map((l) => ({ lot_id: l.lot_id, part_no: l.part_no, supplier: w.supplierBy.get(l.supplier_id)?.name ?? '', material_class: l.material_class, state: l.state, findings: w.evaluate(l).findings })), steps, sites);
@@ -203,8 +203,8 @@ export async function listBuilds(ctx: Ctx) {
 	authorize(ctx, 'FE.build.list');
 	const w = await loadWorkspace(ctx);
 	const [builds, links] = await Promise.all([
-		w.repo.sel('build').order('build_no').then((r) => must(r, 'builds') as any[]),
-		w.repo.sel('build_lot').then((r) => must(r, 'build lots') as any[])
+		w.repo.sel('build').order('build_no').then((r: any) => must(r, 'builds') as any[]),
+		w.repo.sel('build_lot').then((r: any) => must(r, 'build lots') as any[])
 	]);
 	return {
 		builds: builds.map((b) => {

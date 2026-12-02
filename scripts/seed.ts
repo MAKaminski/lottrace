@@ -57,7 +57,7 @@ async function main() {
 	}), 'org_id,lot_id');
 
 	// Documents to Storage, then origin_doc rows.
-	const docRows = [];
+	const docRows: Record<string, unknown>[] = [];
 	for (const d of s.docs) {
 		const bytes = readFileSync(`fixtures/sample/${d.filename}`);
 		const path = `${org}/${d.doc_ref}.pdf`;

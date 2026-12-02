@@ -177,7 +177,7 @@ export async function shareLink(ctx: Ctx, pack_id: string, file: 'pdf' | 'json' 
 	if (!path.startsWith(`${ctx.orgId}/`)) fail(403, 'Not your pack');
 	const r = await adminClient().storage.from('packs').createSignedUrl(path, SHARE_SECONDS);
 	if (r.error) fail(500, r.error.message);
-	return { url: r.data.signedUrl, expires_in: SHARE_SECONDS };
+	return { url: r.data!.signedUrl, expires_in: SHARE_SECONDS };
 }
 
 /** MW.key.create — show the key once; store only its hash. */

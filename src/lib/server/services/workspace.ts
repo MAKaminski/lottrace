@@ -10,6 +10,7 @@ export interface ExtractionRow {
 	clause_named: string | null; hedge_words: string[]; signed: boolean; dated: string | null; confidence: number; evidence_span: string | null; page: number | null;
 	prompt_version: string; status: ExtractionStatus; scanned: boolean; reviewed_by: string | null; reviewed_at: string | null; created_at: string;
 }
+export interface SupplierRow { id: string; name: string; contact_email: string | null }
 export interface DocRow { doc_ref: string; lot_id: string | null; filename: string; storage_path: string; sha256: string; kind: string | null; uploaded_at: string }
 
 export function toReading(e: ExtractionRow, doc: DocRow | undefined): Reading {
@@ -24,14 +25,16 @@ export function toReading(e: ExtractionRow, doc: DocRow | undefined): Reading {
 
 export async function loadWorkspace(ctx: Ctx) {
 	const repo = new Repo(ctx);
-	const [lots, suppliers, parts, docs, extractions, requests] = await Promise.all([
-		repo.sel('lot').order('lot_id').then((r) => must(r, 'lots') as LotRow[]),
-		repo.sel('supplier').then((r) => must(r, 'suppliers') as { id: string; name: string; contact_email: string | null }[]),
-		repo.sel('part').then((r) => must(r, 'parts') as { part_no: string; description: string }[]),
-		repo.sel('origin_doc').order('uploaded_at').then((r) => must(r, 'documents') as DocRow[]),
-		repo.sel('extraction').order('created_at').then((r) => must(r, 'readings') as ExtractionRow[]),
-		repo.sel('request').order('created_at').then((r) => must(r, 'requests') as Record<string, any>[])
+	const res = await Promise.all([
+		repo.sel('lot').order('lot_id'), repo.sel('supplier'), repo.sel('part'),
+		repo.sel('origin_doc').order('uploaded_at'), repo.sel('extraction').order('created_at'), repo.sel('request').order('created_at')
 	]);
+	const lots: LotRow[] = must(res[0], 'lots');
+	const suppliers: SupplierRow[] = must(res[1], 'suppliers');
+	const parts: { part_no: string; description: string }[] = must(res[2], 'parts');
+	const docs: DocRow[] = must(res[3], 'documents');
+	const extractions: ExtractionRow[] = must(res[4], 'readings');
+	const requests: Record<string, any>[] = must(res[5], 'requests');
 	const docBy = new Map(docs.map((d) => [d.doc_ref, d]));
 	const supplierBy = new Map(suppliers.map((s) => [s.id, s]));
 	const partBy = new Map(parts.map((p) => [p.part_no, p]));

@@ -1,5 +1,6 @@
-import { redirect, type Handle } from '@sveltejs/kit';
-import { ctxFromKey, ctxFromSession } from '$lib/server/auth';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { ctxFromKey, ctxFromSession } from '#lib/server/auth';
 
 // Website and public pages need no account. Everything else in the app redirects to /login.
 const PUBLIC = [/^\/$/, /^\/demo$/, /^\/login$/, /^\/logout$/, /^\/pricing$/, /^\/tools$/, /^\/investors$/, /^\/how-it-works$/, /^\/r\/[^/]+$/, /^\/api\/answers\//, /^\/downloads\//, /^\/favicon/];

@@ -47,9 +47,12 @@ export function paragraphOf(pages: PageText[], span: string): string {
 		for (let j = 0; j < lines.length; j++) {
 			for (let i = j; i >= 0; i--) {
 				if (!norm(lines.slice(i, j + 1).join(' ')).includes(n)) continue;
+				// Widen only into lines that continue the same sentence (header lines without a
+				// full stop, like a letterhead address, are not part of the paragraph).
+				const continues = (l: string) => /^\s*[a-z(]/.test(l);
 				let a = i, b = j;
-				while (a > 0 && !ends(lines[a - 1])) a--;
-				while (b < lines.length - 1 && !ends(lines[b])) b++;
+				while (a > 0 && !ends(lines[a - 1]) && continues(lines[a])) a--;
+				while (b < lines.length - 1 && !ends(lines[b]) && continues(lines[b + 1])) b++;
 				return lines.slice(a, b + 1).join('\n');
 			}
 		}

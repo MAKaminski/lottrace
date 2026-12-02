@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "TAMSUI TRADING CO., LTD.\nNo. 88 Zhongzheng Road, New Taipei City, Taiwan\nCOMMERCIAL INVOICE\nDoc No. INV-26-3390 Date: 2026-11-03\nPart No.: CON-D9-04 Lot No.: 1318\nDescription HTS Qty Unit USD Total USD\nD-sub connector 9 pin 8536.69 5,000 0.35 1,750.00\nTerms: Net 45 Incoterms: EXW\nAccounts Department\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1318",
+ "part_no": "CON-D9-04",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "commercial doc with address only and no origin line -> null"
+}

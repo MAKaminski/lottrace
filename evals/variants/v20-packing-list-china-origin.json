@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "GOLDEN BRIDGE EXPORT CO., LTD.\nFloor 9, Harbour Plaza, Shenzhen, Guangdong 518000, China\nPACKING LIST\nDoc No. PL-26-8841 Date: 2026-10-21\nPart No.: MAG-NB-52 Lot No.: 1320\nCarton Qty Gross kg\n1 of 2 5,000 31.0\n2 of 2 5,000 31.0\nCountry of origin: China\nMarks: FERNHILL / SO-7790\nShipping Supervisor\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1320",
+ "part_no": "MAG-NB-52",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "packing list printing 'Country of origin: China' -> not origin proof, null even for covered country"
+}

@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "ROTHENBERG ANTRIEBSTECHNIK GMBH\nIndustriestrasse 9, 97421 Schweinfurt, Germany\nDoc No. COC-26-2203\nCERTIFICATE OF CONFORMANCE\nCustomer: Fernhill Drives Ltd. PO No.: 51303\nPart No.: GEAR-M2-48T Lot No.: 1303\nMaterial: Spur gear, module 2, 48 teeth Quantity: 650 pcs\nWe hereby certify that the items listed above were inspected and tested in accordance with the purchase order and applicable drawings.\nAll dimensions and hardness values were found within drawing tolerance.\nInspection records are retained for ten years.\nAuthorized by: Quality Assurance Manager Date: 19 October 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1303",
+ "part_no": "GEAR-M2-48T",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "address trap: German letterhead, conformance certified, no origin sentence"
+}

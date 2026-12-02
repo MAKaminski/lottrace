@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "HANGANG MAGNETICS CO., LTD.\n52 Sandan-ro, Changwon, Gyeongnam, South Korea\nRef. CL-26-087\nDate: 30 July 2026\nSubject: Product origin\nPart No.: MAG-FE-30 Lot No.: 1311\nDear customer,\nFerrite magnets under part MAG-FE-30, lot 1311, are regarded as products of the Republic of Korea, produced at our Changwon plant.\nSales Manager, Hangang Magnetics\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1311",
+ "part_no": "MAG-FE-30",
+ "expect": {
+  "origin_country": "KR",
+  "review": true
+ },
+ "why": "hedged: 'regarded as' products of Korea -> review"
+}

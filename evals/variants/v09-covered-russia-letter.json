@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "URALSPLAV TRADE HOUSE LLC\nUl. Zavodskaya 21, Yekaterinburg 620000, Russia\nRef. DEC-26-072\nDate: 21 August 2026\nSubject: Declaration of origin\nPart No.: ALY-TI-64 Lot No.: 1309\nWe declare that the titanium alloy bar under the above part and lot was produced in Russia.\nTechnical data are available on request.\nSales Director, Uralsplav Trade House\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1309",
+ "part_no": "ALY-TI-64",
+ "expect": {
+  "origin_country": "RU",
+  "review": false
+ },
+ "why": "covered country stated plainly (RU): must still be reported, review false"
+}

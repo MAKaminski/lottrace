@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "DECCAN FREIGHT FORWARDERS PVT. LTD.\n14 Port Road, Chennai 600001, India\nBILL OF LADING\nDoc No. BL-26-77120 Date: 2026-08-14\nPart No.: CST-AL-300 Lot No.: 1317\nVessel: MV Coral Star Port of loading: Chennai\nDescription: 120 cartons aluminium castings\nGross weight: 5,400 kg\nCountry of origin: India\nBooking Agent\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1317",
+ "part_no": "CST-AL-300",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "bill of lading with printed 'Country of origin: India' -> null"
+}

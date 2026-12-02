@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "BLUEFORGE STEEL CORP.\n880 Furnace Road, Gary Heights, Indiana 46999, USA\nMILL TEST REPORT No. MTR-26-0877\nCustomer: Fernhill Drives Ltd. PO No.: 51302\nPart No.: BAR-4140-25 Lot No.: 1302 Heat No.: H88213\nMaterial: AISI 4140 round bar 25 mm Weight: 4,200 kg\nC 0.41  Mn 0.85  Si 0.25  Cr 0.96  Mo 0.20\nTensile 1020 MPa  Yield 890 MPa  Elongation 16%\nCountry of origin: United States. Melted and rolled at our Gary Heights mill.\nCertified by: Metallurgist Date: 11 September 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1302",
+ "part_no": "BAR-4140-25",
+ "expect": {
+  "origin_country": "US",
+  "review": false
+ },
+ "why": "golden: mill test report with 'Country of origin: United States.'"
+}

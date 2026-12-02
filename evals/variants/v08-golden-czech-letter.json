@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "BOHEMIA TOOLWORKS A.S.\nTovarni 55, 460 01 Liberec, Czech Republic\nRef. CL-26-118\nDate: 12 September 2026\nSubject: Origin of delivered lot\nPart No.: TLS-DRL-6 Lot No.: 1308\nDear customer,\nThis letter refers to the above part number and lot, delivered against your order.\nCountry of origin: Czech Republic. The drill bits in this lot were manufactured at our Liberec plant.\nExport Compliance Officer, Bohemia Toolworks\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1308",
+ "part_no": "TLS-DRL-6",
+ "expect": {
+  "origin_country": "CZ",
+  "review": false
+ },
+ "why": "golden: lot-specific letter with 'Country of origin: Czech Republic.'"
+}

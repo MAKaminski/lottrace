@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "NINGHAI PRECISION MACHINERY CO., LTD.\n18 Jinqiao Road, Ningbo, Zhejiang 315000, China\nDoc No. COC-26-2207\nCERTIFICATE OF CONFORMANCE\nCustomer: Fernhill Drives Ltd. PO No.: 51307\nPart No.: FAS-M8-A2 Lot No.: 1307\nMaterial: Stainless hex bolt M8x30 Quantity: 20,000 pcs\nWe hereby certify that the items listed above were inspected and tested in accordance with the purchase order and applicable drawings.\nManufactured in Ningbo, China.\nAuthorized by: Quality Director Date: 09 October 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1307",
+ "part_no": "FAS-M8-A2",
+ "expect": {
+  "origin_country": "CN",
+  "review": false
+ },
+ "why": "covered country stated plainly (CN): must still be reported, review false"
+}

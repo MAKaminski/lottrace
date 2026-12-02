@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "SIAMTEC COMPONENTS CO., LTD.\n77 Rojana Road, Ayutthaya 13210, Thailand\nDoc No. COC-26-2204\nCERTIFICATE OF CONFORMANCE\nCustomer: Fernhill Drives Ltd. PO No.: 51304\nPart No.: CAP-TA-22UF Lot No.: 1304\nMaterial: Tantalum capacitor 22 uF Quantity: 12,000 pcs\nWe hereby certify that the items listed above were inspected and tested in accordance with the purchase order and applicable drawings.\nTo the best of our knowledge, these capacitors were produced in Ayutthaya, Thailand.\nAuthorized by: Quality Manager Date: 27 August 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1304",
+ "part_no": "CAP-TA-22UF",
+ "expect": {
+  "origin_country": "TH",
+  "review": true
+ },
+ "why": "hedged: 'to the best of our knowledge ... produced in Thailand' -> review"
+}

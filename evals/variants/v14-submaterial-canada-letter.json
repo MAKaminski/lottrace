@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "NORTHSHORE DRIVE SYSTEMS INC.\n455 Harbour Street, Hamilton, Ontario L8N 1A1, Canada\nRef. CL-26-155\nDate: 18 September 2026\nSubject: Origin of motor assemblies\nPart No.: MTR-BLDC-40 Lot No.: 1314\nDear customer,\nAssembled in Canada. Housing sourced from Turkey.\nThis applies to part MTR-BLDC-40, lot 1314.\nOperations Manager, Northshore Drive Systems\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1314",
+ "part_no": "MTR-BLDC-40",
+ "expect": {
+  "origin_country": "CA",
+  "review": true
+ },
+ "why": "sub-material second country: 'Assembled in Canada. Housing sourced from Turkey.' -> CA, review"
+}

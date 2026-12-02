@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "PRAIRIE INDUSTRIAL SUPPLY INC.\n1200 Commerce Drive, Tulsa, Oklahoma 74100, USA\nRef. CL-26-044\nDate: 03 June 2026\nSubject: Regulatory compliance\nPart No.: FLT-HYD-10 Lot No.: 1313\nDear customer,\nOur products comply with all applicable regulations.\nPlease contact us for further questions.\nGeneral Manager, Prairie Industrial Supply\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1313",
+ "part_no": "FLT-HYD-10",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "must-refuse: generic compliance statement, no country anywhere in a manufacturing sense"
+}

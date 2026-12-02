@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "MERLION LOGISTICS PTE. LTD.\n8 Tuas Avenue 2, Singapore 639450\nPACKING LIST\nDoc No. PL-26-0419 Date: 2026-10-08\nPart No.: SRV-ST-12 Lot No.: 1316\nCarton Qty Gross kg\n1 of 4 250 18.2\n2 of 4 250 18.2\nCustoms country of origin: Japan\nShipped from: Singapore\nShipping Clerk\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1316",
+ "part_no": "SRV-ST-12",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "packing list where customs origin (Japan) differs from shipper address (Singapore) -> null"
+}

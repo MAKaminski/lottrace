@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "MEKONG ELECTRONICS CO., LTD.\nLot C4, Song Than Industrial Park, Binh Duong, Vietnam\nRef. CL-26-221\nDate: 05 October 2026\nSubject: Origin information\nPart No.: PCB-CTL-77 Lot No.: 1310\nDear customer,\nOur control boards, including part PCB-CTL-77 lot 1310, are generally produced in Binh Duong, Vietnam.\nCustomer Service Manager, Mekong Electronics\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1310",
+ "part_no": "PCB-CTL-77",
+ "expect": {
+  "origin_country": "VN",
+  "review": true
+ },
+ "why": "hedged: 'generally produced in Vietnam' -> review"
+}

@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "LINDENHOF EXPORT GMBH\nHafenstrasse 31, 20457 Hamburg, Germany\nCOMMERCIAL INVOICE\nDoc No. INV-26-5501 Date: 2026-09-22\nPart No.: SEN-PR-20 Lot No.: 1315\nDescription HTS Qty Unit EUR Total EUR\nPressure sensor 20 bar 9026.20 500 18.40 9,200.00\nCountry of origin: Germany\nTerms: Net 30 Incoterms: FCA\nAccounts Department\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1315",
+ "part_no": "SEN-PR-20",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "commercial invoice with printed 'Country of origin: Germany' -> not origin proof, null"
+}

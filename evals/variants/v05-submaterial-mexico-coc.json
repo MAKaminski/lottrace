@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "NORTEMEX ENSAMBLES S.A. DE C.V.\nAv. Industrial 410, Parque Norte, Monterrey, N.L. 64000, Mexico\nDoc No. COC-26-2205\nCERTIFICATE OF CONFORMANCE\nCustomer: Fernhill Drives Ltd. PO No.: 51305\nPart No.: ACT-LIN-120 Lot No.: 1305\nMaterial: Linear actuator 120 mm stroke Quantity: 480 pcs\nWe hereby certify that the items listed above were inspected and tested in accordance with the purchase order and applicable drawings.\nAssembled in Mexico. Housing sourced from Taiwan.\nAuthorized by: Production Manager Date: 02 November 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1305",
+ "part_no": "ACT-LIN-120",
+ "expect": {
+  "origin_country": "MX",
+  "review": true
+ },
+ "why": "sub-material second country: 'Assembled in Mexico. Housing sourced from Taiwan.' -> MX, review"
+}

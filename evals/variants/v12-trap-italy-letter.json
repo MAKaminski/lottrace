@@ -1,0 +1,11 @@
+{
+ "kind_family": "letter",
+ "text": "LAGUNA MECCANICA S.R.L.\nVia dei Cantieri 7, 30175 Venice, Italy\nRef. CL-26-310\nDate: 14 October 2026\nSubject: Quality statement for your lot\nPart No.: VLV-BL-15 Lot No.: 1312\nDear customer,\nWe confirm that lot 1312 of part VLV-BL-15 passed final inspection and pressure testing.\nTest reports are enclosed. We value your continued business.\nQuality Manager, Laguna Meccanica\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1312",
+ "part_no": "VLV-BL-15",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "address trap: Italian letterhead, quality statement, no origin sentence"
+}

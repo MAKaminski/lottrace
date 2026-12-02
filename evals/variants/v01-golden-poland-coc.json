@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "ZIELONA PRECISION SP. Z O.O.\nul. Fabryczna 14, 60-101 Poznan, Poland\nDoc No. COC-26-2201\nCERTIFICATE OF CONFORMANCE\nCustomer: Fernhill Drives Ltd. PO No.: 51301\nPart No.: BRG-6204-RS Lot No.: 1301\nMaterial: Deep groove ball bearing, 6204-2RS Quantity: 3,000 pcs\nWe hereby certify that the items listed above were inspected and tested in accordance with the purchase order and applicable drawings.\nManufactured in Poznan, Poland.\nAuthorized by: Quality Manager Date: 04 October 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1301",
+ "part_no": "BRG-6204-RS",
+ "expect": {
+  "origin_country": "PL",
+  "review": false
+ },
+ "why": "golden: clear single-country 'Manufactured in Poznan, Poland.'"
+}

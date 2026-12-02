@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "VERDE ALLOYS LTDA.\nRua das Fundicoes 90, Belo Horizonte, MG 30100-000, Brazil\nDELIVERY NOTE AND SHIPPING ADVICE\nDoc No. DN-26-6150 Date: 2026-09-05\nPart No.: INS-NB-08 Lot No.: 1321\nDescription Qty Weight kg\nNiobium rod 8 mm 300 pcs 96\nCountry of origin: Brazil\nCarrier: Atlantic Sea Freight\nDispatch Officer\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1321",
+ "part_no": "INS-NB-08",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "shipping advice with printed 'Country of origin: Brazil' -> null"
+}

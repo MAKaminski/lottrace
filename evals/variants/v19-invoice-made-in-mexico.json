@@ -1,0 +1,11 @@
+{
+ "kind_family": "commercial",
+ "text": "SIERRA EXPORT S. DE R.L.\nCalle Reforma 220, Guadalajara, Jalisco 44100, Mexico\nCOMMERCIAL INVOICE\nDoc No. INV-26-0912 Date: 2026-07-29\nPart No.: HRN-WR-18 Lot No.: 1319\nDescription HTS Qty Unit USD Total USD\nWire harness 18-way 8544.42 800 6.10 4,880.00\nMade in Mexico\nTerms: Net 30 Incoterms: DAP\nAccounts Department\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1319",
+ "part_no": "HRN-WR-18",
+ "expect": {
+  "origin_country": null,
+  "review": false
+ },
+ "why": "invoice printing 'Made in Mexico' -> never counts, null"
+}

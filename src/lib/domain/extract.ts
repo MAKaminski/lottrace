@@ -5,7 +5,7 @@ import { countriesIn } from './countries';
 import { HEDGE_CAP, NOT_PROOF, REVIEW_BELOW, norm } from './rules';
 import type { ExtractionStatus, Reading } from './types';
 
-export const PROMPT_VERSION = 'extract-2026-12-01.1';
+export const PROMPT_VERSION = 'extract-2026-12-02.4';
 export const STEPS = ['mined', 'refined', 'separated', 'melted', 'produced', 'shipped_from'] as const;
 export const R3_STEPS = ['mined', 'refined', 'separated', 'melted', 'produced'] as const;
 

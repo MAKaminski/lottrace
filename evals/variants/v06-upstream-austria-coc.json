@@ -1,0 +1,11 @@
+{
+ "kind_family": "certificate",
+ "text": "ALPENWALZ METALL GES.M.B.H.\nWerkstrasse 3, 8700 Leoben, Austria\nMILL TEST REPORT No. MTR-26-3306\nCustomer: Fernhill Drives Ltd. PO No.: 51306\nPart No.: STR-X5-1.2 Lot No.: 1306 Coil No.: C-55120\nMaterial: Stainless strip X5CrNi18-10, 1.2 mm\nQuantity: 2,150 kg\nRolled in Austria from slab melted in Sweden.\nTensile 640 MPa  Yield 290 MPa  Elongation 52%\nCertified by: Laboratory Manager Date: 15 July 2026\nSAMPLE DOCUMENT · fictional company, created for Lottrace demo data · not a real certificate",
+ "lot_id": "LOT-2612-1306",
+ "part_no": "STR-X5-1.2",
+ "expect": {
+  "origin_country": "AT",
+  "review": false
+ },
+ "why": "golden with upstream step: 'Rolled in Austria from slab melted in Sweden.' -> AT, no review (upstream is not a conflict)"
+}

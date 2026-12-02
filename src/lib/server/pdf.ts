@@ -1,6 +1,6 @@
 // PDF -> text with page numbers: a rule step, pure JS (unpdf / pdf.js). No model.
 import { extractText, getDocumentProxy } from 'unpdf';
-import type { PageText } from '$lib/domain/extract';
+import type { PageText } from '../domain/extract';
 
 export const SCANNED_BELOW = 40; // characters on a page
 

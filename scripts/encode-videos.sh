@@ -11,7 +11,7 @@ for c in "${CLIPS[@]}"; do
 done
 printf "file '../%s.mp4'\n" "${CLIPS[@]}" > raw/list.txt
 ffmpeg -loglevel error -y -f concat -safe 0 -i raw/list.txt -c copy -movflags +faststart walkthrough.mp4
-cp intro.jpg walkthrough.jpg
+ffmpeg -loglevel error -y -ss 9 -i lot-to-word.mp4 -frames:v 1 -q:v 3 walkthrough.jpg  # poster: the lot screen, not the home page
 # Merge captions with each clip's offset.
 python3 - "${CLIPS[@]}" <<'EOF'
 import subprocess, sys, re

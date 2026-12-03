@@ -70,8 +70,9 @@
 </div>
 <div class="c">
 	<b>Packs built for PO {p.po}</b>
+	<p class="mt0 row dl"><a class="btn" href="/api/packs/preview?po={p.po}&format=pdf" target="_blank" rel="noopener">Download PDF (preview)</a><a class="btn" href="/api/packs/preview?po={p.po}&format=xlsx">Download spreadsheet (preview)</a><a class="btn" href="/api/packs/preview?po={p.po}&format=json">JSON</a></p>
 	{#if !p.built.length}
-		<p class="mu mt0">Nothing built yet.</p>
+		<p class="mu mt0">No pack has been built and shared for this order yet. The preview above is exactly what it would contain today.</p>
 	{:else}
 		<table class="mt"><tbody>
 			{#each p.built as b (b.id)}
@@ -88,8 +89,8 @@
 	{/if}
 	{#if msg}<p class="mt0" role="status">{msg}</p>{/if}
 </div>
-<div class="c dashed"><b>States</b> <span class="mu">Empty: no compliant lots on this order yet · Error: a source file is missing, link to the lot</span></div>
 <style>
+	.dl { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 	.head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 	.grow { flex: 1 1 240px; }
 	.head h1 { font-size: 28px; }

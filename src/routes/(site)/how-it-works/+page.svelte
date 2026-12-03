@@ -5,6 +5,7 @@
 <div class="w pg">
 	<h1 class="h">One order, from the day you place it to the day it ships.</h1>
 	<p class="lede">Seven moments. At each one, something specific happens, and you can see who did it.</p>
+	<video class="hiw-v" controls preload="metadata" playsinline poster="/videos/walkthrough.jpg"><source src="/videos/walkthrough.mp4" type="video/mp4" /><track kind="captions" src="/videos/walkthrough.vtt" srclang="en" label="English" default /></video>
 	<ol class="steps">
 		<li class="step"><div class="n h" aria-hidden="true">1</div><div class="when"><div class="lbl">When</div><h2 class="h t">You release a purchase order</h2></div><p class="what">Lottrace reads the lines and flags the ones that need origin proof. The request for that proof goes out with the order, not three weeks later.</p><div class="who m">RULES flag · AGENT drafts · YOU send</div></li>
 		<li class="step"><div class="n h" aria-hidden="true">2</div><div class="when"><div class="lbl">When</div><h2 class="h t">Supplier paperwork arrives</h2></div><p class="what">Certificates, mill reports and letters are read the day they come in. Each origin is quoted with its page number.</p><div class="who m">AGENT reads</div></li>
@@ -20,6 +21,7 @@
 	</div>
 </div>
 <style>
+	.hiw-v { width: 100%; max-width: 960px; display: block; border-radius: 12px; background: #17141a; margin: 6px 0 30px; aspect-ratio: 16 / 10; }
 	.pg { padding-top: 24px; padding-bottom: 24px; }
 	.lede { font-size: 19px; max-width: 62ch; margin: 14px 0 30px; }
 	.steps { list-style: none; margin: 0; padding: 0; }

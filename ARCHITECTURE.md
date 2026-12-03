@@ -211,7 +211,7 @@ Conservation: 8 in = 4 + 3 + 1 out. Today (before R3) the split is 5 / 2 / 1 —
 | `/suppliers` | app |
 | `/tools` | website |
 
-API routes (26): `/api/activity`, `/api/answers/[token]`, `/api/builds`, `/api/builds/[id]`, `/api/builds/import`, `/api/docs`, `/api/docs/[doc]/extract`, `/api/docs/[doc]/file`, `/api/keys`, `/api/lots`, `/api/lots/[id]`, `/api/lots/[id]/disposition`, `/api/lots/[id]/evaluate`, `/api/lots/[id]/receive`, `/api/lots/[id]/request`, `/api/lots/import`, `/api/mcp`, `/api/orders/[po]/trace`, `/api/orders/import`, `/api/packs`, `/api/packs/[id]/share`, `/api/requests/[id]/approve`, `/api/reviews`, `/api/reviews/[id]`, `/api/rules`, `/api/rules/sweep`
+API routes (27): `/api/activity`, `/api/answers/[token]`, `/api/builds`, `/api/builds/[id]`, `/api/builds/import`, `/api/docs`, `/api/docs/[doc]/extract`, `/api/docs/[doc]/file`, `/api/keys`, `/api/lots`, `/api/lots/[id]`, `/api/lots/[id]/disposition`, `/api/lots/[id]/evaluate`, `/api/lots/[id]/receive`, `/api/lots/[id]/request`, `/api/lots/import`, `/api/mcp`, `/api/orders/[po]/trace`, `/api/orders/import`, `/api/packs`, `/api/packs/[id]/share`, `/api/packs/preview`, `/api/requests/[id]/approve`, `/api/reviews`, `/api/reviews/[id]`, `/api/rules`, `/api/rules/sweep`
 <!-- END GENERATED ROUTES -->
 
 ## Backend ERD

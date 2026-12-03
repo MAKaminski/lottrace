@@ -12,7 +12,7 @@
 	<Calculator />
 	<div class="cards">
 		<div class="lc"><b>Maker</b><div class="h price">$3 a lot</div><span class="mu">$300 a month minimum. Every screen, the API and agent tools.</span></div>
-		<div class="lc"><b>Buyer</b><div class="h price">$1,000 a month</div><span class="mu">For a company collecting packs from its own suppliers. [TEST ON CALLS]</span></div>
+		<div class="lc"><b>Buyer</b><div class="h price">$1,000 a month</div><span class="mu">For a company collecting packs from its own suppliers.</span></div>
 		<div class="lc"><b>Free tools</b><div class="h price">$0</div><span class="mu">One document at a time in Claude, ChatGPT or Copilot. No account.</span></div>
 	</div>
 	<p class="legal mu">Lottrace organizes supplier evidence. It is not a legal determination.</p>

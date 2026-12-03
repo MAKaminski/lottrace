@@ -14,14 +14,14 @@
 	</div>
 	<form class="c card" method="POST" use:enhance={() => { busy = true; return async ({ update }) => { busy = false; await update(); }; }}>
 		<b class="t">Sign in</b>
-		<p class="mu sub">Accounts are by invitation during the design-partner period.</p>
+		<p class="mu sub">Accounts are by invitation.</p>
 		<label for="em">Work email</label>
 		<input id="em" name="email" type="email" autocomplete="email" required value={form?.email ?? ''} />
 		<label for="pw">Password</label>
 		<input id="pw" name="password" type="password" autocomplete="current-password" required />
 		{#if form?.message}<p class="r" role="alert">{form.message}</p>{/if}
 		<button class="btn" type="submit" aria-busy={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-		<p class="mu fine">Sample data only until your documents are cleared for upload. Want an invitation? [CONTACT EMAIL]</p>
+		<p class="mu fine">Want an invitation? <a href="mailto:michael@modularequity.com?subject=Lottrace%20invitation">michael@modularequity.com</a></p>
 	</form>
 </div>
 <style>

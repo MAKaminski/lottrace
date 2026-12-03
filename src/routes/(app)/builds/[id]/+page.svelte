@@ -41,7 +41,7 @@
 			<tbody>
 				{#each v.lots as l (l.lot_id)}
 					<tr>
-						<td class="td m"><a href="/lots/{l.lot_id}">{l.lot_id}</a></td>
+						<td class="td m"><a href="/lots/{l.lot_id}" title={l.lot_id}>{l.lot_id.split('-').pop()}</a></td>
 						<td class="td">{l.material ?? l.part_no}<div class="m mu">{l.supplier}</div></td>
 						<td class="td"><Status state={l.word} /></td>
 						<td class="td"><b>{l.grade}</b></td>

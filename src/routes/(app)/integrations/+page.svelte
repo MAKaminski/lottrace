@@ -53,7 +53,7 @@
 	</table>
 </div>
 <div class="c">
-	<b>Systems shops this size run</b> <span class="mu">· all connect today through files or the API; direct connectors are built in the order design partners ask [PLANNED]</span>
+	<b>Systems shops this size run</b> <span class="mu">· all connect today through files or the API; direct connectors are planned</span>
 	<div class="row pills">{#each SYSTEMS as s}<span class="pill">{s}</span>{/each}</div>
 </div>
 <style>

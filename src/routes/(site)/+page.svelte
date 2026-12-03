@@ -1,9 +1,12 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Status from '#lib/components/Status.svelte';
 	let { data } = $props();
-	let days = $state<number | null>(null);
-	onMount(() => { days = Math.max(0, Math.ceil((Date.UTC(2027, 0, 1) - Date.now()) / 864e5)); });
+	const CLIPS = [
+		{ file: 'lot-to-word', title: 'From a supplier PDF to one word', line: 'The agent quotes the origin sentence; fixed rules decide.' },
+		{ file: 'review-and-request', title: 'Review a reading, send one request', line: 'You confirm what the agent was unsure of, and approve the ask.' },
+		{ file: 'dock', title: 'At the dock', line: 'Scan a lot: Release, Hold or Reject, with the reason.' },
+		{ file: 'trace-and-pack', title: 'Trace an order, ship the pack', line: 'Where every lot came from, and the evidence your customer gets.' }
+	];
 	const DESC = 'Lottrace tells small defense suppliers, lot by lot, which parts they can prove are clear to ship.';
 	const hl = $derived(data.sample?.lots.find((l) => l.lot_id === 'LOT-2611-0143')?.lot_id);
 </script>
@@ -12,11 +15,6 @@
 	<meta name="description" content={DESC} />
 </svelte:head>
 
-<div class="banner">The DFARS magnet rule reaches back to the mine on <span class="m">2027-01-01</span>{#if days !== null} · <b>{days} days</b>{/if}</div>
-
-<nav class="w sub" aria-label="On this page">
-	<a href="#ways">Compare</a><a href="#rules">Rules</a><a href="#docs">Documents</a><a href="#price">Pricing</a>
-</nav>
 
 <div class="w hero">
 	<div class="k">{DESC}</div>
@@ -24,15 +22,32 @@
 	<p class="lede">Lottrace reads the origin documents your suppliers already sent, keeps the exact sentence that proves each lot, and shows the gaps before your customer finds them.</p>
 	<div class="row">
 		<a class="btn p" href="/demo" data-sveltekit-reload>Open the live demo, no account</a>
-		<a class="btn" href="/how-it-works">See how it works</a>
+		<a class="btn" href="#watch">Watch the 2-minute walkthrough</a>
 	</div>
 </div>
+
+<section id="watch" class="w watch" aria-labelledby="watch-h">
+	<div class="k">See it work</div>
+	<h2 id="watch-h" class="h h2">Two minutes, one order, start to finish.</h2>
+	<video class="main-v" controls preload="metadata" playsinline poster="/videos/walkthrough.jpg">
+		<source src="/videos/walkthrough.mp4" type="video/mp4" />
+		<track kind="captions" src="/videos/walkthrough.vtt" srclang="en" label="English" default />
+	</video>
+	<div class="clips">
+		{#each CLIPS as c}
+			<figure class="lc clip">
+				<video controls preload="metadata" playsinline poster="/videos/{c.file}.jpg"><source src="/videos/{c.file}.mp4" type="video/mp4" /><track kind="captions" src="/videos/{c.file}.vtt" srclang="en" label="English" default /></video>
+				<figcaption><b>{c.title}</b><span class="mu">{c.line}</span></figcaption>
+			</figure>
+		{/each}
+	</div>
+	<p class="row" style="margin:14px 0 0"><a class="btn p" href="/demo" data-sveltekit-reload>Try it yourself: open the live demo</a><a class="btn" href="mailto:michael@modularequity.com?subject=Lottrace">Questions? michael@modularequity.com</a></p>
+</section>
 
 <div class="w built">
 	<div class="k">Built for US makers of</div>
 	<div class="chips">
 		<span class="lc chip">Drone and robot motors</span><span class="lc chip">Battery packs and power electronics</span><span class="lc chip">Flight controllers and sensors</span><span class="lc chip">Tethered and small unmanned systems</span>
-		<span class="lc chip dashed mu">[DESIGN-PARTNER LOGOS, ONCE THEY SIGN AND AGREE]</span>
 	</div>
 </div>
 
@@ -134,7 +149,7 @@
 			<tr><td class="t2">Order trace on a map</td><td class="t2 no">No</td><td class="t2 ask">Entity level</td><td class="t2 no">No</td><td class="t2 yes">Yes</td></tr>
 			<tr><td class="t2">Evidence pack per order</td><td class="t2 ask">Assembled by hand</td><td class="t2 ask">Ask them</td><td class="t2 no">No</td><td class="t2 yes">Yes</td></tr>
 			<tr><td class="t2">Re-checks everything when a rule date arrives</td><td class="t2 no">No</td><td class="t2 ask">Ask them</td><td class="t2 no">No</td><td class="t2 yes">Yes</td></tr>
-			<tr><td class="t2">Cost</td><td class="t2 ask">About $30 a lot in labor [ASSUMPTION]</td><td class="t2 ask">Quoted</td><td class="t2 strong">Free</td><td class="t2 strong">$3 a lot</td></tr>
+			<tr><td class="t2">Cost</td><td class="t2 ask">About $30 a lot in labor</td><td class="t2 ask">Quoted</td><td class="t2 strong">Free</td><td class="t2 strong">$3 a lot</td></tr>
 		</tbody>
 	</table></div>
 	<p class="row" style="margin:18px 0 0">
@@ -145,11 +160,17 @@
 </div>
 
 <div id="price" class="w sect row2">
-	<div class="half"><div class="k">Pricing</div><h2 class="h h2" style="margin-bottom:12px">$3 a lot.</h2><p class="intro" style="max-width:46ch">$300 a month minimum. Checking a lot by hand takes about half an hour of someone's time. [CONFIRM AFTER DESIGN-PARTNER CALLS]</p><p class="row" style="margin:18px 0 0"><a class="btn p" href="/pricing">Work out your number</a><a class="btn" href="/login">Become a design partner</a></p></div>
-	<div class="lc half"><b>Plainly, on security</b><ul><li>Your documents sit in a private store. Only your organization's logins can read them.</li><li>No SOC 2 report yet.</li><li>Do not upload export-controlled documents. [CONFIRM POLICY]</li><li>Lottrace organizes supplier evidence. It is not a legal determination.</li></ul></div>
+	<div class="half"><div class="k">Pricing</div><h2 class="h h2" style="margin-bottom:12px">$3 a lot.</h2><p class="intro" style="max-width:46ch">$300 a month minimum. Checking a lot by hand takes about half an hour of someone's time.</p><p class="row" style="margin:18px 0 0"><a class="btn p" href="/pricing">Work out your number</a><a class="btn" href="mailto:michael@modularequity.com?subject=Lottrace">Talk to us</a></p></div>
+	<div class="lc half"><b>Plainly, on security</b><ul><li>Your documents sit in a private store. Only your organization's logins can read them.</li><li>No SOC 2 report yet.</li><li>The hosted app does not accept export-controlled or CUI documents.</li><li>Lottrace organizes supplier evidence. It is not a legal determination.</li></ul></div>
 </div>
 
 <style>
+	.watch { padding-top: 24px; padding-bottom: 40px; }
+	.main-v { width: 100%; max-width: 1000px; display: block; border-radius: 12px; background: #17141a; margin-top: 14px; aspect-ratio: 16 / 10; }
+	.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+	.clip { margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+	.clip video { width: 100%; border-radius: 8px; background: #17141a; aspect-ratio: 16 / 10; }
+	.clip figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
 	.banner { background: #1d1a20; color: #ece8ef; text-align: center; padding: 9px 16px; font-size: 14.5px; }
 	.sub { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 4px; font-size: 15px; }
 	.sub a { padding: 10px 0; display: inline-block; }

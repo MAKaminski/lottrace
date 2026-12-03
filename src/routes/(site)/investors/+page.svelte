@@ -64,7 +64,7 @@
 	</ol></div>
 
 	<div class="lc cta">
-		<span class="ctatext"><b>Want the deck, or want to argue with a number?</b><br><span class="mu">[CONTACT EMAIL] · [FOUNDER BIO, TWO LINES]</span></span>
+		<span class="ctatext"><b>Want the deck, or want to argue with a number?</b><br><span class="mu">michael@modularequity.com · [FOUNDER BIO, TWO LINES]</span></span>
 		<a class="btn p" href="/demo" data-sveltekit-reload>Open the live demo</a><a class="btn" href="/tools">Free tools</a>
 	</div>
 	<p class="mu legal">Lottrace organizes supplier evidence. It is not a legal determination.</p>

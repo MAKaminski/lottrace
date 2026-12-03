@@ -11,6 +11,7 @@ import { pdfPages } from '../pdf';
 import { AgentPaused, draftRequest as aiDraft, extractReading, MODEL } from '../ai';
 import { sha256 } from '../auth';
 import { evaluateLot } from './lots';
+import { splitSubject } from '../../domain/request';
 import { loadWorkspace } from './workspace';
 
 export const MAX_PDF_BYTES = 10 * 1024 * 1024;
@@ -158,8 +159,8 @@ export async function approveRequest(ctx: Ctx, id: string, opts: { yes: boolean;
 	await w.repo.log('approved request', id);
 	const supplier = w.supplierBy.get(q.supplier_id);
 	const link = `${opts.appUrl}/r/${token}`;
-	const text = `${q.body}\n\nUpload the PDF here (one file, link valid ${ANSWER_DAYS} days): ${link}`;
-	const subject = `Origin evidence for lot ${String(q.lot_id).split('-').pop()}`;
+	const { subject, text: bodyText } = splitSubject(q.body, q.lot_id);
+	const text = `${bodyText}\n\nUpload the PDF here (one file, link valid ${ANSWER_DAYS} days): ${link}`;
 	const mailto = `mailto:${supplier?.contact_email ?? ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 	return { id, state: 'approved', link, text, mailto, expires_at: expires };
 }

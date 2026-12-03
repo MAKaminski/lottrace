@@ -1,3 +1,4 @@
+import { splitSubject } from '../../domain/request';
 // Read-only view models for /review, /requests, /documents and /suppliers. No writes here.
 import type { Ctx } from '../ctx';
 import { authorize } from '../guard';
@@ -85,9 +86,9 @@ export async function listRequests(ctx: Ctx, id?: string | null) {
 		const s = w.supplierBy.get(q.supplier_id);
 		return {
 			id: q.id as string, lot_id: q.lot_id as string, supplier: s?.name ?? q.supplier_id as string, contact_email: s?.contact_email ?? null,
-			asks_for: q.asks_for as string, state: q.state as string, body: q.body as string,
+			asks_for: q.asks_for as string, state: q.state as string, body: splitSubject(q.body, q.lot_id).text,
 			sent_at: (q.sent_at ?? null) as string | null, approved_at: (q.approved_at ?? null) as string | null, created_at: q.created_at as string,
-			subject: `Origin evidence for lot ${String(q.lot_id).split('-').pop()}`
+			subject: splitSubject(q.body, q.lot_id).subject
 		};
 	});
 	const order: Record<string, number> = { draft: 0, approved: 1, sent: 2, reminded: 3, answered: 4 };

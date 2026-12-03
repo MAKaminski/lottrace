@@ -35,7 +35,7 @@
 			</div>
 		{/each}
 		{#if !rules.length}<Empty title="No rules loaded">The rule set has not been seeded for this workspace.</Empty>{/if}
-		<div class="c dashed"><b>Customer rule packs</b><p class="mu mt0">Add a customer's purchase-order quality clauses as extra checks. [LATER RUNG]</p></div>
+		<div class="c dashed"><b>Customer rule packs</b><p class="mu mt0">Add a customer's purchase-order quality clauses as extra checks. Coming next.</p></div>
 	</div>
 	<div class="col side">
 		<div class="c" id="sweep">

@@ -1,4 +1,11 @@
 <script lang="ts">
+	// Short label for the table; the full ask is in the drafted message.
+	const shortAsk = (a: string) => {
+		const parts: string[] = [];
+		if (/names this lot number or part number/i.test(a)) parts.push('Lot-specific certificate');
+		if (/mined, refined, separated/i.test(a)) parts.push('Mined, refined, separated origin');
+		return parts.length ? parts.join(' + ') : a;
+	};
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Status from '#lib/components/Status.svelte';
@@ -35,7 +42,7 @@
 						<tr id={r.id} class:on={sel?.id === r.id}>
 							<td class="td"><a href="?id={r.id}" aria-current={sel?.id === r.id ? 'true' : undefined}><b>{r.supplier}</b></a></td>
 							<td class="td m"><a href="/lots/{r.lot_id}">{r.lot_id.split('-').pop()}</a></td>
-							<td class="td">{r.asks_for}</td>
+							<td class="td">{shortAsk(r.asks_for)}</td>
 							<td class="td"><Status state={r.state} />{detail(r)}</td>
 						</tr>
 					{/each}

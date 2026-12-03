@@ -87,11 +87,15 @@ async function main() {
 
 	// Requests (EXPECTED.md seed state): drafts for 0142 and 0143; 0170 sent 2026-11-24.
 	const sup = (lot: string) => s.lots.find((l) => l.lot_id === lot)!;
+	const BODIES: Record<string, { subject: string; body: string }> = {
+		'LOT-2611-0143': { subject: 'Origin statement needed for lot 0143 (PO 4471)', body: 'Hello,\n\nFor MAG-N42-RING-08, lot 0143, your certificate states the magnets were sintered and magnetized in Malaysia. From January 1, 2027 our customer also needs the countries where the neodymium, iron and boron were mined, refined and separated.\n\nCould you send a signed statement naming those countries for this lot?\n\nThank you,\nAcme Motors receiving quality' },
+		'LOT-2611-0142': { subject: 'Lot-specific origin certificate for lot 0142 (PO 4471)', body: 'Hello,\n\nThank you for your DFARS letter of 14 March 2025. For MAG-N48SH-ARC-12, lot 0142, we need a signed, dated certificate that names this lot or part number and states the country of origin. From January 1, 2027 our customer also needs the countries where the material was mined, refined and separated.\n\nCould you send that for this lot?\n\nThank you,\nAcme Motors receiving quality' },
+		'LOT-2611-0170': { subject: 'Lot-specific origin certificate for lot 0170 (PO 4480)', body: 'Hello,\n\nYour 2023 statement covers your SmCo product line in general. For MAG-SMCO-DISC-06, lot 0170, we need a signed, dated certificate that names this lot or part number, states the country of origin, and names the countries where the material was mined, refined, separated and melted.\n\nCould you send that for this lot?\n\nThank you,\nAcme Motors receiving quality' }
+	};
 	const req = (id: string, lot: string, asks: string[], state: string, sent?: string) => {
 		const l = sup(lot);
-		const supplier = s.suppliers.find((x) => x.id === l.supplier_id)!;
-		const body = `Hello ${supplier.name} team,\n\nFor lot ${lot.split('-').pop()} (part ${l.part_no}) on our purchase order ${l.po_number}, we need ${asks.join(', and ')}.\n\nThe document you sent does not state this. A signed, dated PDF is enough.\n\nThank you,\nAcme Motors receiving quality`;
-		return { id, org_id: org, lot_id: lot, supplier_id: l.supplier_id, asks_for: asks.join('; '), body, state, sent_at: sent ?? null, created_at: '2026-11-20T14:04:00Z' };
+		const b = BODIES[lot];
+		return { id, org_id: org, lot_id: lot, supplier_id: l.supplier_id, asks_for: asks.join('; '), body: `Subject: ${b.subject}\n\n${b.body}`, state, sent_at: sent ?? null, created_at: '2026-11-20T14:04:00Z' };
 	};
 	await up('request', [
 		req('REQ-0142', 'LOT-2611-0142', [ASK_R2, ASK_R3], 'draft'),

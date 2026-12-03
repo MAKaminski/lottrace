@@ -9,10 +9,21 @@
 	let { lots, dock, legend, label = 'Map of supplier sites' }: { lots: Lot[]; dock: { lat: number; lon: number; label: string } | null; legend: string; label?: string } = $props();
 
 	const W = 960, H = 500;
-	const proj = geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' });
-	const path = geoPath(proj);
-	const landD = path(feature(land as any, (land as any).objects.land) as any) ?? '';
-	const seaD = path({ type: 'Sphere' } as any) ?? '';
+	const landGeo = feature(land as any, (land as any).objects.land) as any;
+	// Frame the map on the places this order actually names (plus your dock), like the design.
+	const pts = $derived([
+		...lots.flatMap((l) => l.steps.filter((s) => s.point && s.stated).map((s) => [s.point!.lon, s.point!.lat])),
+		...(dock ? [[dock.lon, dock.lat]] : [])
+	]);
+	const proj = $derived.by(() => {
+		const p = geoNaturalEarth1();
+		if (pts.length >= 2) p.fitExtent([[70, 60], [W - 70, H - 60]], { type: 'MultiPoint', coordinates: pts } as any);
+		else p.fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' } as any);
+		return p;
+	});
+	const path = $derived(geoPath(proj));
+	const landD = $derived(path(landGeo) ?? '');
+	const seaD = $derived(path({ type: 'Sphere' } as any) ?? '');
 	const COLOR = { stated_pass: '#6fcf9b', stated_gap: '#e3b04b', unstated: '#e3b04b' };
 	const xy = (p: { lat: number; lon: number }) => proj([p.lon, p.lat]) as [number, number];
 	const lastName = (l: string) => l.replace(/^LOT-\d+-/, '');

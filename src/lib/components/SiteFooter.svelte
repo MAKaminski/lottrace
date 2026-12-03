@@ -6,7 +6,7 @@
 		<span class="lead">© 2026 Lottrace · Atlanta, Georgia</span>
 		{#if showInvestors}<a href="/investors">Investors</a>{/if}
 		<a href="/tools">Free tools</a>
-		<span>[CONTACT EMAIL]</span>
+		<a href="mailto:michael@modularequity.com">michael@modularequity.com</a>
 	</div>
 </footer>
 <style>

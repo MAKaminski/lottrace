@@ -1,7 +1,7 @@
 # Lottrace
 
 ```bash
-pnpm i && pnpm dev   # http://localhost:5173
+pnpm i && pnpm dev   # http://localhost:5173 · live: https://lottrace-makaminski1337.vercel.app
 ```
 
 Lottrace tells small defense suppliers, lot by lot, which parts they can prove are clear to ship. Spec: [BUILD.md](BUILD.md). Architecture: [ARCHITECTURE.md](ARCHITECTURE.md).

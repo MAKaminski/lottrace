@@ -7,7 +7,7 @@ Spec: [BUILD.md](BUILD.md). Decisions: [.claude/decisions/](.claude/decisions/).
 ```bash
 pnpm i && pnpm dev   # http://localhost:5173 (needs .env; see .env.example)
 ```
-- Deployed: Vercel, push to `main` (project to be linked; see README).
+- Deployed: https://lottrace-makaminski1337.vercel.app (Vercel project `lottrace`, team Kaminski; push to `main` deploys). Previews stay behind Vercel login; production is public.
 - Auth: Supabase email + password, invitation only (public sign-up off). `/demo` signs in as the read-only demo user.
 - First screen: `/` (website). App lands on `/lots`. A `receiver` lands on `/receive`.
 

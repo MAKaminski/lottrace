@@ -23,7 +23,9 @@
 		"pipeline": "tsx scripts/pipeline.ts",
 		"lottrace": "tsx bin/lottrace.ts",
 		"arch": "tsx scripts/arch.ts",
-		"apply-all": "tsx scripts/apply-all.ts"
+		"apply-all": "tsx scripts/apply-all.ts",
+		"db:status": "tsx scripts/db.ts status",
+		"db:migrate": "tsx scripts/db.ts migrate"
 	},
 	"dependencies": {
 		"@anthropic-ai/sdk": "^1.15.0",

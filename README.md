@@ -7,7 +7,7 @@ pnpm i && pnpm dev   # http://localhost:5173
 Lottrace tells small defense suppliers, lot by lot, which parts they can prove are clear to ship. Spec: [BUILD.md](BUILD.md). Architecture: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Set up (once)
-1. Supabase project → SQL editor → run [`supabase/apply-all.sql`](supabase/apply-all.sql). Authentication → turn **off** "Allow new users to sign up".
+1. `pnpm db:migrate` — applies pending files in `supabase/migrations/` through the Supabase Management API and records each in the project's migration history (`pnpm db:status` lists applied vs pending). Needs `SUPABASE_PROJECT_REF` and `SUPABASE_ACCESS_TOKEN`. Every schema change is a new numbered file there; never hand-run SQL. (`supabase/apply-all.sql` is a manual fallback only.) Public sign-up is off.
 2. Copy `.env.example` to `.env` and fill it in (Supabase URL, publishable key, secret key; `ANTHROPIC_API_KEY`; demo user email + password).
 3. `pnpm seed` — loads `fixtures/sample` into the "Acme Motors" demo org, creates the read-only demo user, uploads the nine sample PDFs.
 4. Invite real users from the Supabase dashboard, then add each to `member` (org + role).

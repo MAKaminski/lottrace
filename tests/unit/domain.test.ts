@@ -48,12 +48,18 @@ const lot = (material_class = 'other', delivered_on = '2027-01-15') => ({ lot_id
 const res = (r: Reading[], l = lot()) => Object.fromEntries(check(l, r).findings.map((f) => [f.rule, f.result]));
 
 describe('each rule x pass / gap / block', () => {
-	it('R1 pass and block', () => {
-		expect(res([base]).R1).toBe('pass');
-		expect(res([{ ...base, origin_country: 'RU' }]).R1).toBe('block');
+	it('R1 pass and block on covered materials', () => {
+		expect(res([base], lot('ndfeb_magnet')).R1).toBe('pass');
+		expect(res([{ ...base, origin_country: 'RU' }], lot('tungsten')).R1).toBe('block');
 	});
 	it('R1 also blocks on an unconfirmed (review) reading naming a covered country', () => {
-		expect(res([{ ...base, origin_country: 'CN', confidence: 0.5 }]).R1).toBe('block');
+		expect(res([{ ...base, origin_country: 'CN', confidence: 0.5 }], lot('smco_magnet')).R1).toBe('block');
+	});
+	it('R1 does not apply to other materials: a China-origin bracket is not blocked, and a note says why', () => {
+		const r = check(lot('aluminum'), [{ ...base, origin_country: 'CN' }]);
+		expect(r.findings.find((f) => f.rule === 'R1')!.result).toBe('not_applicable');
+		expect(r.state).toBe('compliant');
+		expect(r.notes.join(' ')).toMatch(/not restricted by DFARS 252\.225-7052/);
 	});
 	it('R2 pass, and gap for blanket / unsigned / undated / invoice / low confidence', () => {
 		expect(res([base]).R2).toBe('pass');
@@ -67,7 +73,7 @@ describe('each rule x pass / gap / block', () => {
 		expect(res([{ ...base, upstream_stated: true }], lot('tantalum')).R3).toBe('pass');
 	});
 	it('outcome mapping: block > gap > pass', () => {
-		expect(check(lot(), [{ ...base, origin_country: 'IR', scope: 'blanket' }]).state).toBe('blocked');
+		expect(check(lot('ndfeb_magnet', '2026-12-01'), [{ ...base, origin_country: 'IR', scope: 'blanket' }]).state).toBe('blocked');
 		expect(check(lot('smco_magnet'), [base]).word).toBe('HOLD');
 		expect(check(lot(), [base]).word).toBe('RELEASE');
 	});
@@ -135,7 +141,7 @@ describe('evidence pack JSON', () => {
 	let s: Sample;
 	beforeAll(async () => { s = await loadSample(); });
 	const PackSchema = z.object({
-		pack_id: z.string(), po_number: z.string().nullable(), build_no: z.string().nullable(), org: z.string(), ruleset_version: z.literal('2026-12-01.a'),
+		pack_id: z.string(), po_number: z.string().nullable(), build_no: z.string().nullable(), org: z.string(), ruleset_version: z.literal('2026-12-03.a'),
 		built_at: z.string(), disclaimer: z.string().includes('Not a legal determination'), grade_note: z.string().includes('does not say the paper is true'),
 		lots: z.array(z.object({
 			lot_id: z.string(), part_no: z.string(), supplier: z.string(), origin_country: z.string().length(2), evidence_span: z.string().min(1),

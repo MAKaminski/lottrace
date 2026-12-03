@@ -1,3 +1,4 @@
+import { RULESET } from '../domain/rules';
 // The one shared helper for data access. Every query is pinned to ctx.orgId — required when the
 // client is the service role (API keys, answer links), and a second fence under RLS for sessions.
 import type { Ctx } from './ctx';
@@ -36,9 +37,9 @@ export class Repo {
 	del(table: string): any {
 		return this.ctx.db.from(table).delete().eq('org_id', this.ctx.orgId);
 	}
-	/** Rules are global (no org_id). */
+	/** Rules are global (no org_id). Only the current rule set; older sets stay for the audit trail. */
 	rules(): any {
-		return this.ctx.db.from('rule').select('*').order('rule_id');
+		return this.ctx.db.from('rule').select('*').eq('ruleset_version', RULESET).order('rule_id');
 	}
 	/** Append-only activity row; one per state transition. */
 	async log(action: string, object_ref: string, opts: { actor_kind?: 'agent' | 'rules' | 'person' | 'supplier' | 'system'; ruleset_version?: string; detail?: string } = {}) {

@@ -1,7 +1,10 @@
-# Lottrace origin rules (rule set 2026-12-01.a)
+# Lottrace origin rules (rule set 2026-12-03.a)
 
-Organizes supplier evidence. Not a legal determination. The country list and R3
-wording are placeholders pending legal review of DFARS 252.225-7052.
+Organizes supplier evidence. Not a legal determination. R1 and R3 are written
+from the text of DFARS 252.225-7052 and 10 U.S.C. 4872; they have not yet been
+reviewed by counsel. R2 is Lottrace's evidence standard, not a clause. Other
+materials (a China-origin bracket, say) are not restricted by this clause; check
+the other clauses in your contract.
 
 ## Reading a document
 
@@ -20,8 +23,8 @@ wording are placeholders pending legal review of DFARS 252.225-7052.
 
 | Rule | Applies | Check | If it fails |
 |---|---|---|---|
-| R1 | Every lot | Stated origin is not CN, RU, KP or IR | REJECT |
-| R2 | Every lot | A signed, dated document that names this lot or part states the origin, and is not an invoice or packing list | HOLD |
+| R1 | Magnets (NdFeB, SmCo), tantalum, tungsten | Stated origin is not CN, RU, KP or IR (DFARS 252.225-7052) | REJECT |
+| R2 | Every lot (Lottrace evidence standard) | A signed, dated document that names this lot or part states the origin, and is not an invoice or packing list | HOLD |
 | R3 | Magnets (NdFeB, SmCo), tantalum, tungsten delivered on or after 2027-01-01 | Origin stated back to the mine: mined, refined, separated, melted, produced | HOLD |
 
 REJECT beats HOLD beats RELEASE. A lot with no document is HOLD.

@@ -1,13 +1,13 @@
 {
   "lot_id": "LOT-2611-0156",
-  "ruleset": "2026-12-01.a",
+  "ruleset": "2026-12-03.a",
   "word": "RELEASE",
   "state": "compliant",
   "findings": [
     {
       "rule": "R1",
-      "result": "pass",
-      "detail": "no stated origin is a covered country"
+      "result": "not_applicable",
+      "detail": "applies to magnets, tantalum and tungsten"
     },
     {
       "rule": "R2",

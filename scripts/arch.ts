@@ -53,7 +53,7 @@ const CARDS: Record<string, { input: string; processing: string[]; output: strin
 };
 const processes = {
 	generated_from: 'src/lib/commands.ts (+ CARDS in scripts/arch.ts)',
-	ruleset: '2026-12-01.a',
+	ruleset: '2026-12-03.a',
 	processes: COMMANDS.map((c) => ({ id: c.process, kind: c.kind, endpoint: c.method ? `${c.method} ${c.path}` : null, cli: c.cli, roles: c.roles, mcp: c.mcp ?? null, writes: c.writes, ...(CARDS[c.process] ?? {}) })),
 	states: { lot: { states: ['received', 'extracted', 'compliant', 'needs_evidence', 'blocked', 'packed'], written_by: { extracted: 'AI.origin.extract', 'compliant|needs_evidence|blocked': 'MW.lot.evaluate', packed: 'MW.pack.build' } }, request: { states: ['draft', 'approved', 'sent', 'reminded', 'answered'], written_by: { draft: 'AI.request.draft', approved: 'MW.request.approve', sent: 'MW.request.approve (mark_sent)', answered: 'MW.answer.receive' } }, extraction: { states: ['proposed', 'confirmed', 'not_origin', 'failed'], written_by: { 'proposed|confirmed': 'AI.origin.extract', 'confirmed|not_origin': 'MW.extraction.review' } } },
 	traces: [

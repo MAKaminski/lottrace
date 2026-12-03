@@ -3,9 +3,9 @@
 // without changing the skill first.
 import type { CheckResult, Finding, LotFacts, Outcome, Reading, Word } from './types';
 
-export const RULESET = '2026-12-01.a';
-export const COVERED = new Set(['CN', 'RU', 'KP', 'IR']); // placeholder pending legal review
-export const UPSTREAM_CLASSES = new Set(['ndfeb_magnet', 'smco_magnet', 'tantalum', 'tungsten']);
+export const RULESET = '2026-12-03.a';
+export const COVERED = new Set(['CN', 'RU', 'KP', 'IR']); // covered nations, 10 U.S.C. 4872(f)
+export const UPSTREAM_CLASSES = new Set(['ndfeb_magnet', 'smco_magnet', 'tantalum', 'tungsten']); // covered materials, DFARS 252.225-7052
 export const R3_FROM = '2027-01-01';
 export const NOT_PROOF = new Set(['invoice', 'packing_list']);
 export const REVIEW_BELOW = 0.8;
@@ -71,11 +71,17 @@ export function check(lot: LotFacts, readings: Reading[]): CheckResult {
 	const ask: string[] = [];
 
 	const bad = [...new Set(stated.map((r) => r.origin_country!).filter((c) => COVERED.has(c)))].sort();
-	findings.push({
-		rule: 'R1',
-		result: bad.length ? 'block' : 'pass',
-		detail: bad.length ? `stated origin ${bad.join(', ')} is a covered country` : 'no stated origin is a covered country'
-	});
+	if (!UPSTREAM_CLASSES.has(String(lot.material_class))) {
+		// R1 covers magnets, tantalum and tungsten only.
+		findings.push({ rule: 'R1', result: 'not_applicable', detail: 'applies to magnets, tantalum and tungsten' });
+		if (bad.length) notes.push(`stated origin ${bad.join(', ')}: not restricted by DFARS 252.225-7052 for this material; check the other clauses in your contract`);
+	} else {
+		findings.push({
+			rule: 'R1',
+			result: bad.length ? 'block' : 'pass',
+			detail: bad.length ? `stated origin ${bad.join(', ')} is a covered country` : 'no stated origin is a covered country'
+		});
+	}
 
 	if (proof.length) {
 		findings.push({ rule: 'R2', result: 'pass', detail: `${proof[0].filename ?? 'document'} names the lot or part, signed and dated` });

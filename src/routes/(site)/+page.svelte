@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Status from '#lib/components/Status.svelte';
+	import { CLAUSE_URL } from '#lib/domain/clauses';
 	let { data } = $props();
 	const CLIPS = [
 		{ file: 'lot-to-word', title: 'From a supplier PDF to one word', line: 'The agent quotes the origin sentence; fixed rules decide.' },
@@ -17,7 +18,7 @@
 
 
 <div class="w hero">
-	<div class="k">{DESC}</div>
+	<div class="k">From January 1, 2027, magnet origin must be proven back to the mine, and routine waivers end.</div>
 	<h1 class="h big">Know which lots you can prove.</h1>
 	<p class="lede">Lottrace reads the origin documents your suppliers already sent, keeps the exact sentence that proves each lot, and shows the gaps before your customer finds them.</p>
 	<div class="row">
@@ -45,11 +46,22 @@
 </section>
 
 <div class="w built">
-	<div class="k">Built for US makers of</div>
+	<div class="k">Built for US defense suppliers whose parts contain magnets, tantalum or tungsten</div>
 	<div class="chips">
-		<span class="lc chip">Drone and robot motors</span><span class="lc chip">Battery packs and power electronics</span><span class="lc chip">Flight controllers and sensors</span><span class="lc chip">Tethered and small unmanned systems</span>
+		<span class="lc chip">Drone and robot motors</span><span class="lc chip">Actuators and servos</span><span class="lc chip">Magnet assemblies and rotors</span><span class="lc chip">Tungsten and tantalum parts</span><span class="lc chip">Integrators that buy them</span>
 	</div>
 </div>
+
+<section id="january" class="w sect jan" aria-labelledby="jan-h">
+	<div class="k">What January changes</div>
+	<h2 id="jan-h" class="h h2">The paper your customer asks for gets longer on January 1.</h2>
+	<div class="grid g250">
+		<div class="lc big-c"><b>Mine to magnet</b><p class="mu sm">From 2027-01-01, <a href={CLAUSE_URL.dfars}>DFARS 252.225-7052</a> adds mining, refining and separation to the steps that cannot happen in China, Russia, North Korea or Iran. The commercial-item exception stops covering items that are half or more magnet, tantalum or tungsten by weight.</p></div>
+		<div class="lc big-c"><b>Routine waivers end</b><p class="mu sm"><a href={CLAUSE_URL.eo}>Executive Order 14415</a> (signed 2026-07-20) directs the Department to stop routine waivers for these materials from 2027-01-01, and to ask contractors at every tier for a bill of materials traced to raw material.</p></div>
+		<div class="lc big-c"><b>Already under contract?</b><p class="mu sm">Contracts awarded before 2027 may keep the earlier clause. New awards and modifications carry the new one, and primes pass it to suppliers through purchase orders. The 2027 sweep shows your lots under both.</p></div>
+		<div class="lc big-c"><b>If your supplier cannot answer</b><p class="mu sm">Lottrace cannot make a compliant magnet appear. It tells you now which lots and builds are exposed and what is missing from the paper, so you can re-source or write a mitigation plan with the evidence in hand.</p></div>
+	</div>
+</section>
 
 <div class="w winwrap">
 	<div class="win">
@@ -93,6 +105,7 @@
 		<div class="lc big-c"><div class="k acc">2 · Rules</div><h3 class="h h3">Decide</h3><p>Compliant, needs evidence or blocked is set by fixed checks you can read, with an effective date on each. No model decides an outcome.</p></div>
 		<div class="lc big-c"><div class="k acc">3 · You</div><h3 class="h h3">Approve</h3><p>Anything the agent is unsure of waits in Review. Nothing is sent to a supplier or a customer until a person approves it. Every step is logged.</p></div>
 	</div>
+	<p class="note proof">Tested on 30 supplier documents (certificates, mill reports, letters, invoices, packing lists): the agent named the right origin on all 30, invented none, and sent every hedged or two-country reading to a person. A quote that is not found word for word in the PDF is thrown out in code. Run on 2026-12-03.</p>
 	<h3 class="h h26">Who uses it</h3>
 	<div class="grid g250">
 		<div class="lc"><b>Quality or compliance lead</b><p class="sm">Owns the answer. Works the review queue, approves requests, signs off packs.</p><span class="m tag">Review · Requests · Packs</span></div>
@@ -117,11 +130,12 @@
 	<div class="k">Rules you can read</div>
 	<h2 class="h h2">Every outcome traces to a written check.</h2>
 	<div class="grid g260">
-		<div class="lc"><div class="m mu">R1 · in force</div><b>Stated origin is outside covered countries</b><div class="m code">origin ∉ {'{'}CN, RU, KP, IR{'}'}<br>else → blocked</div></div>
-		<div class="lc"><div class="m mu">R2 · in force</div><b>A signed document names this lot or part</b><div class="m code">doc.lot = lot or doc.part = part<br>else → needs evidence</div></div>
-		<div class="lc"><div class="m mu">R3 · from 2027-01-01</div><b>Magnets: origin stated back to the mine</b><div class="m code">mined, refined, separated,<br>melted, produced all stated<br>else → needs evidence</div></div>
-		<div class="lc dashed"><div class="m mu">Pending rulemaking</div><b>Bill of materials traced to raw material</b><p class="mu sm">Executive Order 14415 directs a rule. Lottrace tracks it and does not enforce it yet.</p></div>
+		<div class="lc"><div class="m mu">R1 · in force · <a href={CLAUSE_URL.dfars}>DFARS 252.225-7052</a></div><b>Magnets, tantalum, tungsten: origin outside covered countries</b><div class="m code">origin ∉ {'{'}CN, RU, KP, IR{'}'}<br>else → blocked</div><p class="mu sm">Other materials are not restricted by this clause.</p></div>
+		<div class="lc"><div class="m mu">R2 · in force · Lottrace evidence standard</div><b>A signed document names this lot or part</b><div class="m code">doc.lot = lot or doc.part = part<br>else → needs evidence</div><p class="mu sm">Our standard for what counts as proof, not a clause.</p></div>
+		<div class="lc"><div class="m mu">R3 · from 2027-01-01 · <a href={CLAUSE_URL.dfars}>DFARS 252.225-7052</a></div><b>Origin stated back to the mine</b><div class="m code">mined, refined, separated,<br>melted, produced all stated<br>else → needs evidence</div></div>
+		<div class="lc dashed"><div class="m mu">Tracked · <a href={CLAUSE_URL.eo}>Executive Order 14415</a></div><b>Bill of materials traced to raw material</b><p class="mu sm">The order trace is the first layer of it: every place a document names, joined to your dock. Lottrace tracks the requirement and does not enforce it yet.</p></div>
 	</div>
+	<p class="note">R1 and R3 are written from the text of the clause and <a href={CLAUSE_URL.usc}>10 U.S.C. 4872</a>, and have not yet been reviewed by counsel.</p>
 </div>
 
 <div id="docs" class="band"><div class="w inner">
@@ -159,9 +173,28 @@
 	</p>
 </div>
 
+<section id="partners" class="band" aria-labelledby="partners-h"><div class="w inner">
+	<div class="k">Design partners</div>
+	<h2 id="partners-h" class="h h2">We are taking a few design partners for January.</h2>
+	<div class="row2">
+		<div class="half"><b>You get</b><ul>
+			<li>Your own lots and supplier PDFs loaded by us. Send a spreadsheet and a folder; we do the import.</li>
+			<li>Your gap list: which lots you can prove, which you cannot, and the exact request to send each supplier.</li>
+			<li>Rules shaped with you to the clauses your customers actually flow down.</li>
+			<li>No charge during the pilot.</li>
+		</ul></div>
+		<div class="half"><b>We ask</b><ul>
+			<li>Real lots and documents. Twenty lots is enough to start.</li>
+			<li>Thirty minutes a week with the person who owns the answer.</li>
+			<li>An honest verdict at the end, and a quote if it worked.</li>
+		</ul></div>
+	</div>
+	<p class="row" style="margin:18px 0 0"><a class="btn p" href="mailto:michael@modularequity.com?subject=Lottrace%20design%20partner">Become a design partner</a><a class="btn" href="/demo" data-sveltekit-reload>Open the live demo first</a></p>
+</div></section>
+
 <div id="price" class="w sect row2">
 	<div class="half"><div class="k">Pricing</div><h2 class="h h2" style="margin-bottom:12px">$3 a lot.</h2><p class="intro" style="max-width:46ch">$300 a month minimum. Checking a lot by hand takes about half an hour of someone's time.</p><p class="row" style="margin:18px 0 0"><a class="btn p" href="/pricing">Work out your number</a><a class="btn" href="mailto:michael@modularequity.com?subject=Lottrace">Talk to us</a></p></div>
-	<div class="lc half"><b>Plainly, on security</b><ul><li>Your documents sit in a private store. Only your organization's logins can read them.</li><li>No SOC 2 report yet.</li><li>The hosted app does not accept export-controlled or CUI documents.</li><li>Lottrace organizes supplier evidence. It is not a legal determination.</li></ul></div>
+	<div class="lc half"><b>Plainly, on security and data</b><ul><li>Your documents sit in a private store in the United States (Supabase, Vercel). Only your organization's logins can read them.</li><li>To read a document, its text is sent to Anthropic's Claude API. Anthropic does not train its models on API data by default.</li><li>No SOC 2 report yet.</li><li>The hosted app does not accept export-controlled or CUI documents. For those, the free skill runs on your own machine.</li><li>Lottrace organizes supplier evidence. It is not a legal determination.</li></ul></div>
 </div>
 
 <style>
@@ -197,6 +230,7 @@
 	.drafted { background: #17141a; border-radius: 8px; padding: 12px 14px; font-size: 14.5px; }
 	.winerr { padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; }
 	.note { font-size: 14px; color: var(--w-muted); margin: 12px 4px 0; }
+	.proof { font-size: 15px; max-width: 80ch; margin-top: 18px; }
 	.band { background: #fff; border-top: 1px solid var(--w-line); border-bottom: 1px solid var(--w-line); }
 	.inner { padding-top: 64px; padding-bottom: 64px; }
 	.sect { padding-top: 64px; padding-bottom: 64px; }

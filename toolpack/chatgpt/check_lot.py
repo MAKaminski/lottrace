@@ -4,9 +4,9 @@ Input: {"lot": {lot_id, part_no, material_class, delivered_on}, "readings": [rea
 Prints JSON. Exit 0 = checked, 1 = bad input."""
 import json, sys, re
 
-RULESET = "2026-12-01.a"
-COVERED = {"CN", "RU", "KP", "IR"}                      # placeholder pending legal review
-UPSTREAM_CLASSES = {"ndfeb_magnet", "smco_magnet", "tantalum", "tungsten"}
+RULESET = "2026-12-03.a"
+COVERED = {"CN", "RU", "KP", "IR"}                      # covered nations, 10 U.S.C. 4872(f)
+UPSTREAM_CLASSES = {"ndfeb_magnet", "smco_magnet", "tantalum", "tungsten"}   # covered materials, DFARS 252.225-7052
 R3_FROM = "2027-01-01"
 NOT_PROOF = {"invoice", "packing_list"}
 REVIEW_BELOW = 0.80
@@ -45,8 +45,13 @@ def check(lot, readings):
     proof = [r for r in usable if r.get("scope") == "lot_specific" and r.get("signed") and r.get("dated")]
     findings, ask = [], []
     bad = sorted({r["origin_country"] for r in stated if r["origin_country"] in COVERED})
-    findings.append({"rule": "R1", "result": "block" if bad else "pass",
-                     "detail": f"stated origin {', '.join(bad)} is a covered country" if bad else "no stated origin is a covered country"})
+    if lot.get("material_class") not in UPSTREAM_CLASSES:     # R1 covers magnets, tantalum and tungsten only
+        findings.append({"rule": "R1", "result": "not_applicable", "detail": "applies to magnets, tantalum and tungsten"})
+        if bad:
+            notes.append(f"stated origin {', '.join(bad)}: not restricted by DFARS 252.225-7052 for this material; check the other clauses in your contract")
+    else:
+        findings.append({"rule": "R1", "result": "block" if bad else "pass",
+                         "detail": f"stated origin {', '.join(bad)} is a covered country" if bad else "no stated origin is a covered country"})
     if proof:
         findings.append({"rule": "R2", "result": "pass", "detail": f"{proof[0].get('filename', 'document')} names the lot or part, signed and dated"})
     else:

@@ -5,7 +5,7 @@
 	import Action from '#lib/components/Action.svelte';
 	let { data } = $props();
 	const v = $derived(data.v);
-	const RULE_TITLE: Record<string, string> = { R1: 'Origin outside covered countries', R2: 'Signed document names this lot', R3: 'Magnet origin stated back to the mine' };
+	const RULE_TITLE: Record<string, string> = { R1: 'Magnet, tantalum or tungsten origin outside covered countries (DFARS 252.225-7052)', R2: 'Signed document names this lot (Lottrace evidence standard)', R3: 'Origin stated back to the mine (DFARS 252.225-7052, from 2027-01-01)' };
 	const draft = $derived(v.requests.find((r: any) => r.state === 'draft'));
 	const ev = $derived(v.result.evidence.find((e: any) => e.origin_country) ?? v.result.evidence[0]);
 	const reading = $derived(v.readings.find((r: any) => r.filename === ev?.filename) ?? v.readings[0]);

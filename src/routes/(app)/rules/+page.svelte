@@ -2,6 +2,7 @@
 	import Status from '#lib/components/Status.svelte';
 	import Action from '#lib/components/Action.svelte';
 	import Empty from '#lib/components/Empty.svelte';
+	import { RULE_SOURCE, CLAUSE_URL } from '#lib/domain/clauses';
 	let { data } = $props();
 	const r = $derived(data.r);
 	const rules = $derived(r.rules as any[]);
@@ -22,7 +23,7 @@
 	<div class="col main">
 		{#each rules as rule (rule.rule_id)}
 			<div class="c" class:dashed={rule.status === 'pending'} class:soon={rule.status === 'in_force' && rule.effective_from && rule.effective_from > '2026-12-02'} id={rule.rule_id}>
-				<div class="m mu">{rule.rule_id} · {rule.status === 'pending' ? 'pending rulemaking' : rule.effective_from ? `in force from ${rule.effective_from}` : 'in force'} · {rule.source_clause}</div>
+				<div class="m mu">{rule.rule_id} · {rule.status === 'pending' ? 'pending rulemaking' : rule.effective_from ? `in force from ${rule.effective_from}` : 'in force'} · {#if RULE_SOURCE[rule.rule_id]?.url}<a href={RULE_SOURCE[rule.rule_id].url}>{rule.source_clause}</a>{:else}{rule.source_clause}{/if}</div>
 				<b>{rule.summary}</b>
 				<div class="m mt">applies to: {rule.applies_to}</div>
 				{#if rule.status === 'pending'}
@@ -35,6 +36,7 @@
 			</div>
 		{/each}
 		{#if !rules.length}<Empty title="No rules loaded">The rule set has not been seeded for this workspace.</Empty>{/if}
+		<p class="mu" style="font-size:14px">R1 and R3 are written from the text of DFARS 252.225-7052 and <a href={CLAUSE_URL.usc}>10 U.S.C. 4872</a> and have not yet been reviewed by counsel. Not a legal determination.</p>
 		<div class="c dashed"><b>Customer rule packs</b><p class="mu mt0">Add a customer's purchase-order quality clauses as extra checks. Coming next.</p></div>
 	</div>
 	<div class="col side">

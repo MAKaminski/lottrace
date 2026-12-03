@@ -1,85 +1,85 @@
 WEBVTT
 
 1
-00:00:01.821 --> 00:00:09.581
+00:00:02.362 --> 00:00:10.112
 Lottrace tells small defense suppliers, lot by lot, which parts they can prove are clear to ship.
 
 2
-00:00:09.581 --> 00:00:18.422
+00:00:10.112 --> 00:00:18.959
 The agent reads supplier paperwork. Fixed rules make the call. A person approves anything uncertain.
 
 3
-00:00:18.422 --> 00:00:25.729
+00:00:18.959 --> 00:00:26.263
 Everything below is the live demo: 8 sample lots, 9 supplier documents. Read-only, no account.
 
 4
-00:00:29.202 --> 00:00:36.229
+00:00:29.866 --> 00:00:36.878
 Every lot you imported, one row each. The status comes from fixed rules, never from the model.
 
 5
-00:00:36.229 --> 00:00:43.284
+00:00:36.878 --> 00:00:43.940
 Lot 0143: NdFeB magnets from Penang. Needs evidence. Why?
 
 6
-00:00:43.284 --> 00:00:53.955
+00:00:43.940 --> 00:00:54.610
 R1 and R2 pass. R3 has a gap: from 2027-01-01, magnet origin must be stated back to the mine.
 
 7
-00:00:53.955 --> 00:01:01.779
+00:00:54.610 --> 00:01:02.434
 The exact sentence the decision rests on, quoted from the supplier certificate, with file and page.
 
 8
-00:01:01.779 --> 00:01:09.216
+00:01:02.434 --> 00:01:09.869
 The quote is found word for word in the PDF, or the reading is rejected. Nothing is inferred from an address.
 
 9
-00:01:13.479 --> 00:01:19.369
+00:01:14.079 --> 00:01:19.969
 Two readings the agent was unsure of: hedged wording like "to the best of our knowledge".
 
 10
-00:01:19.369 --> 00:01:27.284
+00:01:19.969 --> 00:01:27.884
 You see the page with the quote highlighted, then accept, correct, or mark it not origin proof.
 
 11
-00:01:27.284 --> 00:01:34.273
+00:01:27.884 --> 00:01:34.873
 For every gap the agent drafts a request that asks for exactly the missing fact. Nothing else.
 
 12
-00:01:34.273 --> 00:01:40.470
+00:01:34.873 --> 00:01:41.070
 You approve it and send it from your own email. The supplier answers through a one-time upload link.
 
 13
-00:01:44.157 --> 00:01:50.993
+00:01:44.757 --> 00:01:51.593
 At the dock, the receiver scans a lot and sees one word.
 
 14
-00:01:50.993 --> 00:01:59.336
+00:01:51.593 --> 00:01:59.936
 RELEASE: a mill report names this lot and states the USA. Goes to stock.
 
 15
-00:01:59.336 --> 00:02:08.087
+00:01:59.936 --> 00:02:08.687
 HOLD: upstream origin not stated. Quarantine shelf until the supplier answers.
 
 16
-00:02:08.087 --> 00:02:13.639
+00:02:08.687 --> 00:02:14.239
 REJECT: the stated origin is China, a covered country. Not for a defense order.
 
 17
-00:02:15.731 --> 00:02:21.517
+00:02:16.331 --> 00:02:22.117
 Trace an order: every place a document names, joined to your dock. Not shipping routes.
 
 18
-00:02:21.517 --> 00:02:30.611
+00:02:22.117 --> 00:02:31.211
 Amber means a rule still has a gap. A dashed "?" means nobody has told you yet. Nothing is guessed.
 
 19
-00:02:30.611 --> 00:02:38.361
+00:02:31.211 --> 00:02:38.961
 A finished build carries the worst word of its lots: HOLD, because 2 of 6 lots are on hold.
 
 20
-00:02:38.361 --> 00:02:46.291
+00:02:38.961 --> 00:02:46.891
 Compliant lots go into the evidence pack: origin, quoted sentence, source file and page, rules run.
 
 21
-00:02:46.291 --> 00:02:52.546
+00:02:46.891 --> 00:02:53.146
 Download the PDF and spreadsheet for your customer or auditor. Not a legal determination.

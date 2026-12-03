@@ -22,4 +22,4 @@ Lottrace tells small defense suppliers, lot by lot, which parts they can prove a
 | demo videos | `<venv>/bin/python scripts/narrate.py <kokoro-dir>` (local Kokoro voice) → `node scripts/record-videos.cjs` (app running) → `python3 scripts/encode-videos.py` |
 | `pnpm arch` / `pnpm arch --check` | regenerate / check ARCHITECTURE.md and processes.yaml |
 
-Not a legal determination. The rule set (2026-12-01.a) is a placeholder pending legal review.
+Not a legal determination. Rule set 2026-12-03.a: R1 and R3 follow DFARS 252.225-7052 and have not yet been reviewed by counsel; R2 is the Lottrace evidence standard.

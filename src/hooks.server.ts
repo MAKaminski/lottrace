@@ -3,7 +3,7 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { ctxFromKey, ctxFromSession } from '#lib/server/auth';
 
 // Website and public pages need no account. Everything else in the app redirects to /login.
-const PUBLIC = [/^\/$/, /^\/demo$/, /^\/login$/, /^\/logout$/, /^\/pricing$/, /^\/tools$/, /^\/investors$/, /^\/how-it-works$/, /^\/r\/[^/]+$/, /^\/api\/answers\//, /^\/downloads\//, /^\/favicon/];
+const PUBLIC = [/^\/$/, /^\/demo$/, /^\/login$/, /^\/logout$/, /^\/pricing$/, /^\/tools$/, /^\/investors$/, /^\/how-it-works$/, /^\/r\/[^/]+$/, /^\/api\/answers\//, /^\/downloads\//, /^\/favicon/, /^\/api\/health$/];
 const RECEIVER_PAGES = [/^\/receive$/, /^\/logout$/];
 
 export const handle: Handle = async ({ event, resolve }) => {

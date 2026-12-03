@@ -19,6 +19,7 @@ Lottrace tells small defense suppliers, lot by lot, which parts they can prove a
 | `pnpm test:rls` | row-level security on a local Postgres 16 (`PGHOST`/`PGPORT`, default socket `/tmp/lottrace-pg:54329`) |
 | `pnpm eval:extract` / `pnpm eval:draft` | live model evals (≈ $0.01 a run) |
 | `pnpm lottrace --help` | CLI (`LOTTRACE_URL`, `LOTTRACE_KEY`) |
+| demo videos | `<venv>/bin/python scripts/narrate.py <kokoro-dir>` (local Kokoro voice) → `node scripts/record-videos.cjs` (app running) → `python3 scripts/encode-videos.py` |
 | `pnpm arch` / `pnpm arch --check` | regenerate / check ARCHITECTURE.md and processes.yaml |
 
 Not a legal determination. The rule set (2026-12-01.a) is a placeholder pending legal review.

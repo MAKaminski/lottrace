@@ -11,6 +11,9 @@ const OUT = path.join(__dirname, '..', 'static', 'videos');
 const RAW = path.join(OUT, 'raw');
 fs.mkdirSync(RAW, { recursive: true });
 const SIZE = { width: 1280, height: 800 };
+// Narration (scripts/narrate.py): each caption stays up for its spoken line plus a short pause.
+const NARRATION = fs.existsSync(path.join(OUT, 'narration.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'narration.json'), 'utf8')) : {};
+const PAUSE = 450;
 
 const OVERLAY = () => {
 	const style = document.createElement('style');
@@ -43,6 +46,8 @@ async function clip(browser, name, fn) {
 	const h = {
 		page,
 		async cap(text, ms = 3200) {
+			if (text && NARRATION[text]) ms = Math.max(ms, Math.round(NARRATION[text].sec * 1000) + PAUSE);
+			else if (text) console.error(`no narration for: ${text}`);
 			const now = Date.now() - t0;
 			if (open) { open.end = now; cues.push(open); }
 			open = text ? { start: now, end: now, text } : null;
@@ -58,7 +63,7 @@ async function clip(browser, name, fn) {
 	await page.goto(BASE + '/demo', { waitUntil: 'networkidle' });
 	const trim = Date.now() - t0;
 	await fn(h);
-	await h.cap(null, 600);
+	await h.cap(null, 1800); // tail so the last spoken line is never cut
 	await ctx.close();
 	const video = await page.video().path();
 	fs.renameSync(video, path.join(RAW, `${name}.webm`));

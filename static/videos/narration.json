@@ -1,0 +1,86 @@
+{
+ "Lottrace tells small defense suppliers, lot by lot, which parts they can prove are clear to ship.": {
+  "file": "raw/audio/0d6c4cecfc6133c8.wav",
+  "sec": 5.97
+ },
+ "The agent reads supplier paperwork. Fixed rules make the call. A person approves anything uncertain.": {
+  "file": "raw/audio/a644e9595af2a436.wav",
+  "sec": 6.21
+ },
+ "Everything below is the live demo: 8 sample lots, 9 supplier documents. Read-only, no account.": {
+  "file": "raw/audio/9f3bcc4b720b075a.wav",
+  "sec": 6.85
+ },
+ "Every lot you imported, one row each. The status comes from fixed rules, never from the model.": {
+  "file": "raw/audio/8f579a8be6bb5e05.wav",
+  "sec": 5.7
+ },
+ "Lot 0143: NdFeB magnets from Penang. Needs evidence. Why?": {
+  "file": "raw/audio/e2e650eca320101d.wav",
+  "sec": 5.14
+ },
+ "R1 and R2 pass. R3 has a gap: from 2027-01-01, magnet origin must be stated back to the mine.": {
+  "file": "raw/audio/d2b57ffc4ff805e2.wav",
+  "sec": 9.37
+ },
+ "The exact sentence the decision rests on, quoted from the supplier certificate, with file and page.": {
+  "file": "raw/audio/aa74d9f6c5e397be.wav",
+  "sec": 5.91
+ },
+ "The quote is found word for word in the PDF, or the reading is rejected. Nothing is inferred from an address.": {
+  "file": "raw/audio/0a1485d1f2fbbef4.wav",
+  "sec": 6.98
+ },
+ "Two readings the agent was unsure of: hedged wording like \"to the best of our knowledge\".": {
+  "file": "raw/audio/e241b12e2b59734e.wav",
+  "sec": 4.57
+ },
+ "You see the page with the quote highlighted, then accept, correct, or mark it not origin proof.": {
+  "file": "raw/audio/3681c51df192ee0f.wav",
+  "sec": 5.55
+ },
+ "For every gap the agent drafts a request that asks for exactly the missing fact. Nothing else.": {
+  "file": "raw/audio/2436d01ae9cd339b.wav",
+  "sec": 5.67
+ },
+ "You approve it and send it from your own email. The supplier answers through a one-time upload link.": {
+  "file": "raw/audio/1a37d59309270a85.wav",
+  "sec": 5.74
+ },
+ "At the dock, the receiver scans a lot and sees one word.": {
+  "file": "raw/audio/9d7c4807ee9d38ea.wav",
+  "sec": 3.22
+ },
+ "RELEASE: a mill report names this lot and states the USA. Goes to stock.": {
+  "file": "raw/audio/ee3180a5d9751db6.wav",
+  "sec": 4.76
+ },
+ "HOLD: upstream origin not stated. Quarantine shelf until the supplier answers.": {
+  "file": "raw/audio/f1d21d5fb5e7f6db.wav",
+  "sec": 5.16
+ },
+ "REJECT: the stated origin is China, a covered country. Not for a defense order.": {
+  "file": "raw/audio/aa414d48fd5ab653.wav",
+  "sec": 5.1
+ },
+ "Trace an order: every place a document names, joined to your dock. Not shipping routes.": {
+  "file": "raw/audio/a7aa1587ddd7a728.wav",
+  "sec": 5.33
+ },
+ "Amber means a rule still has a gap. A dashed \"?\" means nobody has told you yet. Nothing is guessed.": {
+  "file": "raw/audio/15ad22e5a196b829.wav",
+  "sec": 6.81
+ },
+ "A finished build carries the worst word of its lots: HOLD, because 2 of 6 lots are on hold.": {
+  "file": "raw/audio/38df9401da006571.wav",
+  "sec": 5.53
+ },
+ "Compliant lots go into the evidence pack: origin, quoted sentence, source file and page, rules run.": {
+  "file": "raw/audio/b60212efa1d6c6a1.wav",
+  "sec": 6.61
+ },
+ "Download the PDF and spreadsheet for your customer or auditor. Not a legal determination.": {
+  "file": "raw/audio/7b3a4dd6937cc201.wav",
+  "sec": 5.8
+ }
+}

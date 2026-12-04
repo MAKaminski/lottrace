@@ -8,6 +8,7 @@ import { loadSample } from '../tests/sample-loader';
 import { check, RULESET } from '../src/lib/domain/rules';
 import { readingsFor } from '../src/lib/domain/sample';
 import { ASK_R2, ASK_R3 } from '../src/lib/domain/rules';
+import { DEMO_API_KEY } from '../src/lib/api/demo-key';
 
 const env = (k: string) => {
 	const v = process.env[k];
@@ -45,6 +46,8 @@ async function main() {
 
 	await up('org', [{ id: org, name: s.org.name, is_demo: true }], 'id');
 	await up('member', [{ user_id: demo.id, org_id: org, role: 'demo' }], 'user_id');
+	// Public read-only API key for the docs page (src/lib/api/demo-key.ts). Upsert on its hash.
+	await up('api_key', [{ id: 'demo-public', org_id: org, name: 'Public demo key (read-only)', key_hash: createHash('sha256').update(DEMO_API_KEY).digest('hex') }], 'org_id,id');
 	await up('supplier', s.suppliers.map((x) => ({ ...x, org_id: org })), 'org_id,id');
 	await up('part', s.parts.map((p) => ({ ...p, org_id: org })), 'org_id,part_no');
 

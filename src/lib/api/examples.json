@@ -1,0 +1,612 @@
+{
+ "FE.lot.list": {
+  "lots": [
+   {
+    "lot_id": "LOT-2611-0142",
+    "part_no": "MAG-N48SH-ARC-12",
+    "material": "NdFeB magnet",
+    "material_class": "ndfeb_magnet",
+    "supplier": "Kestrel Magnetics",
+    "supplier_id": "SUP-001",
+    "origin_country": "JP",
+    "state": "needs_evidence",
+    "po_number": "4471",
+    "quantity": 3600,
+    "delivered_on": "2027-01-01",
+    "received_on": null,
+    "next": {
+     "label": "Review the reading",
+     "href": "/review"
+    }
+   },
+   {
+    "lot_id": "LOT-2611-0143",
+    "part_no": "MAG-N42-RING-08",
+    "material": "NdFeB magnet",
+    "material_class": "ndfeb_magnet",
+    "supplier": "Penang Sinter Works",
+    "supplier_id": "SUP-002",
+    "origin_country": "MY",
+    "state": "needs_evidence",
+    "po_number": "4471",
+    "quantity": 2400,
+    "delivered_on": "2027-01-01",
+    "received_on": null,
+    "next": {
+     "label": "Approve drafted request",
+     "href": "/requests"
+    }
+   }
+  ],
+  "counts": {
+   "all": 8,
+   "compliant": 4,
+   "needs_evidence": 3,
+   "blocked": 1,
+   "received": 0,
+   "extracted": 0,
+   "packed": 0
+  },
+  "reviews": 2,
+  "drafts": 2,
+  "agentRead": 9,
+  "agentDrafted": 3,
+  "rulesChecked": 3,
+  "ruleset": "2026-12-03.a",
+  "asOfNote": "Shown under the rule set for deliveries from 2027-01-01"
+ },
+ "FE.lot.view": {
+  "lot": {
+   "lot_id": "LOT-2611-0143",
+   "part_no": "MAG-N42-RING-08",
+   "material": "NdFeB magnet",
+   "material_class": "ndfeb_magnet",
+   "supplier": "Penang Sinter Works",
+   "supplier_id": "SUP-002",
+   "origin_country": "MY",
+   "state": "needs_evidence",
+   "po_number": "4471",
+   "quantity": 2400,
+   "delivered_on": "2027-01-01",
+   "received_on": null,
+   "next": {
+    "label": "Approve drafted request",
+    "href": "/requests"
+   }
+  },
+  "result": {
+   "lot_id": "LOT-2611-0143",
+   "ruleset": "2026-12-03.a",
+   "word": "HOLD",
+   "state": "needs_evidence",
+   "findings": [
+    {
+     "rule": "R1",
+     "result": "pass",
+     "detail": "no stated origin is a covered country"
+    },
+    {
+     "rule": "R2",
+     "result": "pass",
+     "detail": "coc-penang-0143.pdf names the lot or part, signed and dated"
+    }
+   ],
+   "review": false,
+   "evidence_grade": "B",
+   "ask_supplier_for": [
+    "a signed statement naming the countries where the material for this lot was mined, refined, separated, melted and produced"
+   ],
+   "evidence": [
+    {
+     "filename": "coc-penang-0143.pdf",
+     "origin_country": "MY",
+     "evidence_span": "Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility.",
+     "page": 1
+    }
+   ],
+   "notes": [],
+   "disclaimer": "Organizes supplier evidence. Not a legal determination."
+  },
+  "word": "HOLD",
+  "grade": "B",
+  "gradeLine": "A grade says how strong the paper is. It does not say the paper is true.",
+  "docs": [
+   {
+    "doc_ref": "DOC-0143-COC",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "lot_id": "LOT-2611-0143",
+    "filename": "coc-penang-0143.pdf",
+    "storage_path": "00000000-0000-4000-8000-00000000ac3e/DOC-0143-COC.pdf",
+    "sha256": "19ea01b405207db1f036da64a85df0cf7084e15fd397be0e082ec77d5d21307c",
+    "kind": "coc",
+    "uploaded_at": "2026-11-20T14:00:00+00:00"
+   }
+  ],
+  "readings": [
+   {
+    "id": "EXT-004",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "doc_ref": "DOC-0143-COC",
+    "origin_country": "MY",
+    "step_certified": "sintered, magnetized",
+    "upstream_stated": false,
+    "scope": "lot_specific",
+    "clause_named": null,
+    "hedge_words": [],
+    "signed": true,
+    "dated": "2026-11-18",
+    "confidence": 0.94,
+    "evidence_span": "Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility.",
+    "page": 1,
+    "prompt_version": "seed",
+    "status": "confirmed",
+    "scanned": false,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "cache_key": null,
+    "created_at": "2026-12-03T14:51:16.953322+00:00",
+    "filename": "coc-penang-0143.pdf",
+    "kind": "coc"
+   }
+  ],
+  "steps": [
+   {
+    "id": "STEP-006",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "lot_id": "LOT-2611-0143",
+    "seq": 1,
+    "step": "mined",
+    "site_id": null,
+    "country": null,
+    "place": null,
+    "stated": false,
+    "extraction_id": null
+   },
+   {
+    "id": "STEP-007",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "lot_id": "LOT-2611-0143",
+    "seq": 2,
+    "step": "produced",
+    "site_id": "S-PEN",
+    "country": "MY",
+    "place": null,
+    "stated": true,
+    "extraction_id": "EXT-004"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-0143",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "lot_id": "LOT-2611-0143",
+    "supplier_id": "SUP-002",
+    "asks_for": "a signed statement naming the countries where the material for this lot was mined, refined, separated, melted and produced",
+    "body": "Subject: Origin statement needed for lot 0143 (PO 4471)\n\nHello,\n\nFor MAG-N42-RING-08, lot 0143, your certificate states the magnets were sintered and magnetized in Malaysia. From January 1, 2027 our customer also needs the countries where the neodymium, iron and boron were mined, refined and separated.\n\nCould you send a signed statement naming those countries for this lot?\n\nThank you,\nAcme Motors receiving quality",
+    "state": "draft",
+    "approved_by": null,
+    "approved_at": null,
+    "sent_at": null,
+    "answer_token_hash": null,
+    "answer_expires_at": null,
+    "answered_doc_ref": null,
+    "created_at": "2026-11-20T14:04:00+00:00"
+   }
+  ],
+  "history": [
+   {
+    "id": 29,
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "at": "2026-11-20T14:04:00+00:00",
+    "actor_kind": "agent",
+    "actor_id": null,
+    "action": "drafted request",
+    "object_ref": "REQ-0143",
+    "ruleset_version": null,
+    "detail": null
+   },
+   {
+    "id": 21,
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "at": "2026-11-20T14:03:00+00:00",
+    "actor_kind": "rules",
+    "actor_id": null,
+    "action": "evaluated: needs_evidence",
+    "object_ref": "LOT-2611-0143",
+    "ruleset_version": "2026-12-01.a",
+    "detail": null
+   }
+  ],
+  "ruleset": "2026-12-03.a"
+ },
+ "FE.review.list": {
+  "reviews": [
+   {
+    "id": "EXT-005",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "doc_ref": "DOC-0142-LTR",
+    "origin_country": "JP",
+    "step_certified": null,
+    "upstream_stated": false,
+    "scope": "blanket",
+    "clause_named": null,
+    "hedge_words": [
+     "regarded as",
+     "mainly"
+    ],
+    "signed": true,
+    "dated": "2025-03-14",
+    "confidence": 0.75,
+    "evidence_span": "Magnets are mainly produced at our Kawasaki plant in Japan, a qualifying country.",
+    "page": 1,
+    "prompt_version": "seed",
+    "status": "proposed",
+    "scanned": false,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "cache_key": null,
+    "created_at": "2026-12-03T14:51:16.953322+00:00",
+    "filename": "letter-kestrel-dfars.pdf",
+    "kind": "letter",
+    "lot_id": "LOT-2611-0142",
+    "part_no": "MAG-N48SH-ARC-12",
+    "supplier": "Kestrel Magnetics"
+   },
+   {
+    "id": "EXT-006",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "doc_ref": "DOC-0170-LTR",
+    "origin_country": "US",
+    "step_certified": "alloy melted",
+    "upstream_stated": false,
+    "scope": "blanket",
+    "clause_named": "DFARS 225.7018",
+    "hedge_words": [
+     "to the best of our knowledge"
+    ],
+    "signed": true,
+    "dated": "2023-06-02",
+    "confidence": 0.75,
+    "evidence_span": "Allegheny Magnet Corporation melts its samarium-cobalt magnet alloys in the United States",
+    "page": 1,
+    "prompt_version": "seed",
+    "status": "proposed",
+    "scanned": false,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "cache_key": null,
+    "created_at": "2026-12-03T14:51:16.953322+00:00",
+    "filename": "letter-allegheny-smco.pdf",
+    "kind": "letter",
+    "lot_id": "LOT-2611-0170",
+    "part_no": "MAG-SMCO-DISC-06",
+    "supplier": "Allegheny Magnet"
+   }
+  ]
+ },
+ "FE.rule.list": {
+  "ruleset": "2026-12-03.a",
+  "rules": [
+   {
+    "rule_id": "EO14415",
+    "ruleset_version": "2026-12-03.a",
+    "source_clause": "Executive Order 14415 (signed 2026-07-20)",
+    "effective_from": null,
+    "applies_to": "indentured bill of materials",
+    "status": "pending",
+    "summary": "Contractors at every tier to submit a bill of materials traced to raw material; waivers for covered materials stop from 2027-01-01. Tracked, not evaluated.",
+    "affected": []
+   },
+   {
+    "rule_id": "R1",
+    "ruleset_version": "2026-12-03.a",
+    "source_clause": "DFARS 252.225-7052(b); covered nations per 10 U.S.C. 4872",
+    "effective_from": null,
+    "applies_to": "ndfeb_magnet, smco_magnet, tantalum, tungsten",
+    "status": "in_force",
+    "summary": "Stated origin of a magnet, tantalum or tungsten lot is not CN, RU, KP or IR. If it is: blocked. Other materials are not restricted by this clause.",
+    "affected": [
+     "LOT-2611-0151"
+    ]
+   }
+  ],
+  "sweep": {
+   "today": {
+    "as_of": "2026-12-04",
+    "ruleset": "2026-12-03.a",
+    "counts": {
+     "compliant": 5,
+     "needs_evidence": 2,
+     "blocked": 1
+    },
+    "total": 8,
+    "rows": [
+     {
+      "lot_id": "LOT-2611-0142",
+      "state": "needs_evidence",
+      "word": "HOLD"
+     },
+     {
+      "lot_id": "LOT-2611-0143",
+      "state": "compliant",
+      "word": "RELEASE"
+     }
+    ]
+   },
+   "from": {
+    "as_of": "2027-01-01",
+    "ruleset": "2026-12-03.a",
+    "counts": {
+     "compliant": 4,
+     "needs_evidence": 3,
+     "blocked": 1
+    },
+    "total": 8,
+    "rows": [
+     {
+      "lot_id": "LOT-2611-0142",
+      "state": "needs_evidence",
+      "word": "HOLD"
+     },
+     {
+      "lot_id": "LOT-2611-0143",
+      "state": "needs_evidence",
+      "word": "HOLD"
+     }
+    ]
+   }
+  },
+  "changes": [
+   {
+    "lot_id": "LOT-2611-0143",
+    "today": "compliant",
+    "from": "needs_evidence"
+   }
+  ]
+ },
+ "FE.activity.list": {
+  "activity": [
+   {
+    "id": 31,
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "at": "2026-11-26T15:10:00+00:00",
+    "actor_kind": "person",
+    "actor_id": "J. Ortiz",
+    "action": "accepted reading (TW)",
+    "object_ref": "DOC-0163-COC",
+    "ruleset_version": null,
+    "detail": null
+   },
+   {
+    "id": 30,
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "at": "2026-11-24T15:00:00+00:00",
+    "actor_kind": "person",
+    "actor_id": "sample user",
+    "action": "marked request sent",
+    "object_ref": "REQ-0170",
+    "ruleset_version": null,
+    "detail": null
+   }
+  ]
+ },
+ "FE.lot.disposition": {
+  "lot_id": "LOT-2611-0143",
+  "part_no": "MAG-N42-RING-08",
+  "supplier": "Penang Sinter Works",
+  "po_number": "4471",
+  "quantity": 2400,
+  "as_of": "2027-01-01",
+  "word": "HOLD",
+  "reason": "R3: mined, refined, separated, melted, produced countries not all stated",
+  "received_on": null,
+  "order": [
+   {
+    "lot_id": "LOT-2611-0142",
+    "part_no": "MAG-N48SH-ARC-12",
+    "received_on": null,
+    "word": "HOLD"
+   },
+   {
+    "lot_id": "LOT-2611-0143",
+    "part_no": "MAG-N42-RING-08",
+    "received_on": null,
+    "word": "HOLD"
+   }
+  ]
+ },
+ "FE.order.trace": {
+  "po": "4471",
+  "dock": {
+   "lat": 33.75,
+   "lon": -84.39,
+   "label": "Acme Motors receiving, Atlanta"
+  },
+  "lots": [
+   {
+    "lot_id": "LOT-2611-0142",
+    "part_no": "MAG-N48SH-ARC-12",
+    "supplier": "Kestrel Magnetics",
+    "material_class": "ndfeb_magnet",
+    "state": "needs_evidence",
+    "findings": [
+     {
+      "rule": "R1",
+      "result": "pass",
+      "detail": "no stated origin is a covered country"
+     },
+     {
+      "rule": "R2",
+      "result": "gap",
+      "detail": "no signed, dated document that names this lot or part states the origin"
+     }
+    ],
+    "steps": [
+     {
+      "id": "STEP-008",
+      "org_id": "00000000-0000-4000-8000-00000000ac3e",
+      "lot_id": "LOT-2611-0142",
+      "seq": 1,
+      "step": "mined",
+      "site_id": null,
+      "country": null,
+      "place": null,
+      "stated": false,
+      "extraction_id": null,
+      "point": null,
+      "line": "unstated"
+     },
+     {
+      "id": "STEP-009",
+      "org_id": "00000000-0000-4000-8000-00000000ac3e",
+      "lot_id": "LOT-2611-0142",
+      "seq": 2,
+      "step": "produced",
+      "site_id": "S-KES",
+      "country": "JP",
+      "place": null,
+      "stated": true,
+      "extraction_id": "EXT-005",
+      "point": {
+       "lat": 35.53,
+       "lon": 139.7,
+       "label": "Kawasaki, JP",
+       "precise": true
+      },
+      "line": "stated_gap"
+     }
+    ]
+   },
+   {
+    "lot_id": "LOT-2611-0143",
+    "part_no": "MAG-N42-RING-08",
+    "supplier": "Penang Sinter Works",
+    "material_class": "ndfeb_magnet",
+    "state": "needs_evidence",
+    "findings": [
+     {
+      "rule": "R1",
+      "result": "pass",
+      "detail": "no stated origin is a covered country"
+     },
+     {
+      "rule": "R2",
+      "result": "pass",
+      "detail": "coc-penang-0143.pdf names the lot or part, signed and dated"
+     }
+    ],
+    "steps": [
+     {
+      "id": "STEP-006",
+      "org_id": "00000000-0000-4000-8000-00000000ac3e",
+      "lot_id": "LOT-2611-0143",
+      "seq": 1,
+      "step": "mined",
+      "site_id": null,
+      "country": null,
+      "place": null,
+      "stated": false,
+      "extraction_id": null,
+      "point": null,
+      "line": "unstated"
+     },
+     {
+      "id": "STEP-007",
+      "org_id": "00000000-0000-4000-8000-00000000ac3e",
+      "lot_id": "LOT-2611-0143",
+      "seq": 2,
+      "step": "produced",
+      "site_id": "S-PEN",
+      "country": "MY",
+      "place": null,
+      "stated": true,
+      "extraction_id": "EXT-004",
+      "point": {
+       "lat": 5.35,
+       "lon": 100.3,
+       "label": "Penang, MY",
+       "precise": true
+      },
+      "line": "stated_gap"
+     }
+    ]
+   }
+  ],
+  "counts": {
+   "lots": 5,
+   "stated": 7,
+   "unstated": 2
+  },
+  "legend": "Lines join places named in documents. They are not shipping routes.",
+  "orders": [
+   "4466",
+   "4471"
+  ]
+ },
+ "FE.build.list": {
+  "builds": [
+   {
+    "id": "BLD-001",
+    "org_id": "00000000-0000-4000-8000-00000000ac3e",
+    "build_no": "B-0412",
+    "part_no": "MOTOR-M28",
+    "quantity": 400,
+    "customer_order": "SO-7781",
+    "delivered_on": "2027-01-20",
+    "description": "Motor M28",
+    "lots": 6,
+    "word": "HOLD",
+    "summary": "2 of 6 lots",
+    "packable": false
+   }
+  ]
+ },
+ "FE.build.view": {
+  "build": {
+   "id": "BLD-001",
+   "org_id": "00000000-0000-4000-8000-00000000ac3e",
+   "build_no": "B-0412",
+   "part_no": "MOTOR-M28",
+   "quantity": 400,
+   "customer_order": "SO-7781",
+   "delivered_on": "2027-01-20",
+   "description": "Motor M28"
+  },
+  "word": "HOLD",
+  "summary": "2 of 6 lots",
+  "packable": false,
+  "gradeLine": "A grade says how strong the paper is. It does not say the paper is true.",
+  "lots": [
+   {
+    "lot_id": "LOT-2611-0142",
+    "part_no": "MAG-N48SH-ARC-12",
+    "material": "NdFeB magnet",
+    "supplier": "Kestrel Magnetics",
+    "word": "HOLD",
+    "reason": "R2: no signed, dated document that names this lot or part states the origin; R3: mined, refined, separated, melted, produced countries not all stated",
+    "grade": "C",
+    "restsOn": {
+     "filename": "letter-kestrel-dfars.pdf",
+     "span": "Magnets are mainly produced at our Kawasaki plant in Japan, a qualifying country.",
+     "page": 1,
+     "country": "JP"
+    }
+   },
+   {
+    "lot_id": "LOT-2611-0143",
+    "part_no": "MAG-N42-RING-08",
+    "material": "NdFeB magnet",
+    "supplier": "Penang Sinter Works",
+    "word": "HOLD",
+    "reason": "R3: mined, refined, separated, melted, produced countries not all stated",
+    "grade": "B",
+    "restsOn": {
+     "filename": "coc-penang-0143.pdf",
+     "span": "Country of origin: Malaysia. Magnets sintered and magnetized at our Penang facility.",
+     "page": 1,
+     "country": "MY"
+    }
+   }
+  ]
+ }
+}

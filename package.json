@@ -25,7 +25,8 @@
 		"arch": "tsx scripts/arch.ts",
 		"apply-all": "tsx scripts/apply-all.ts",
 		"db:status": "tsx scripts/db.ts status",
-		"db:migrate": "tsx scripts/db.ts migrate"
+		"db:migrate": "tsx scripts/db.ts migrate",
+		"openapi:examples": "tsx scripts/openapi-examples.ts"
 	},
 	"dependencies": {
 		"@anthropic-ai/sdk": "^1.15.0",

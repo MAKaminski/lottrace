@@ -13,6 +13,7 @@
 		<a href="/#ways">Compare</a>
 		<a href="/pricing">Pricing</a>
 		<a href="/tools">Free tools</a>
+		<a href="/docs/api">API</a>
 		{#if showInvestors}<a href="/investors">Investors</a>{/if}
 		<a class="btn dark" href="/demo" data-sveltekit-reload>Open the live demo</a>
 	</nav>
